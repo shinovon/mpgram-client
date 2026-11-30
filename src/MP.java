@@ -392,6 +392,8 @@ public class MP extends MIDlet
 	static Command openDownloadedCmd;
 	static Command cancelUploadCmd;
 	static Command confirmCmd;
+	static Command bbWifiCmd;
+	static Command bbDataCmd;
 
 	static Command nextPageCmd;
 	static Command prevPageCmd;
@@ -1052,6 +1054,8 @@ public class MP extends MIDlet
 		openDownloadedCmd = new Command(L[LOpen], Command.SCREEN, 2);
 		cancelUploadCmd = new Command(L[LCancel], Command.CANCEL, 1);
 		confirmCmd = new Command(L[LOk], Command.OK, 1);
+		bbWifiCmd = new Command(L[LWiFi], Command.OK, 1);
+		bbDataCmd = new Command(L[LMobileData], Command.CANCEL, 2);
 
 		nextPageCmd = new Command(L[LNextPage], Command.SCREEN, 6);
 		prevPageCmd = new Command(L[LPrevPage], Command.SCREEN, 7);
@@ -1183,8 +1187,13 @@ public class MP extends MIDlet
 			display(mainDisplayable = authForm);
 			// show network access settings on blackberry
 			if (blackberry && blackberryNetwork == -1) {
-				commandAction(settingsCmd, current);
-				display(infoAlert(L[LChooseNetwork_Alert]), current);
+				Alert a = new Alert(L[Lmpgram]);
+				a.setString(L[LChooseNetwork_Alert]);
+				a.addCommand(bbWifiCmd);
+				a.addCommand(bbDataCmd);
+				a.setCommandListener(this);
+
+				display(a, current);
 				return;
 			}
 //#ifndef NO_NOTIFY
@@ -4899,6 +4908,16 @@ public class MP extends MIDlet
 
 			confirmationTask = 0;
 			confirmationParam = null;
+			return;
+		}
+		if (c == bbWifiCmd) {
+			blackberryNetwork = 1;
+			display(current);
+			return;
+		}
+		if (c == bbDataCmd) {
+			blackberryNetwork = 0;
+			display(current);
 			return;
 		}
 		if (c == backCmd || c == cancelCmd) {
