@@ -23,6 +23,7 @@ SOFTWARE.
 import javax.microedition.lcdui.Canvas;
 import javax.microedition.lcdui.Graphics;
 import javax.microedition.lcdui.Image;
+import java.io.ByteArrayInputStream;
 import java.io.DataInputStream;
 import java.util.Random;
 
@@ -136,7 +137,13 @@ abstract class MPCanvas extends Canvas implements LangConstants {
 						style[i] = rng.nextInt(2);
 					}
 				} else {
-					DataInputStream d = new DataInputStream("".getClass().getResourceAsStream("/c/".concat(MP.theme)));
+					DataInputStream d;
+					if (MP.theme.indexOf(':') != -1) {
+						// url
+						d = new DataInputStream(new ByteArrayInputStream(MP.getUniversal(MP.theme)));
+					} else {
+						d = new DataInputStream("".getClass().getResourceAsStream("/c/".concat(MP.theme)));
+					}
 					d.readUTF();
 					for (int i = 0; i < 60; ++i) {
 						colors[i] = d.readInt();
