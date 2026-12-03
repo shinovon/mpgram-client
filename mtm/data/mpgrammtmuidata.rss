@@ -1,0 +1,20 @@
+#include <eikon.rh>
+#include <mtud.rh>
+#include <mtmuidef.hrh>
+
+NAME MPMI
+
+RESOURCE RSS_SIGNATURE {}
+
+RESOURCE MTUD_FUNCTION_ARRAY r_mpgrammtm_function_array
+{
+	functions =
+	{
+		MTUD_FUNCTION
+		{
+			functiontext = "Via MPGram";
+			command = KMtmUiFunctionSendAs;
+			flags = EMtudCommandSendAs;
+		}
+	};
+}

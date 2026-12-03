@@ -1,0 +1,28 @@
+TARGET mpgrammtmuidata.dll
+TARGETTYPE dll
+UID 0x10003C61 0x20292B7A
+
+CAPABILITY all -tcb
+
+SYSTEMINCLUDE \epoc32\include
+SYSTEMINCLUDE \epoc32\include\mw
+SYSTEMINCLUDE \epoc32\include\platform
+SYSTEMINCLUDE \epoc32\include\platform\mw
+
+USERINCLUDE ../inc
+
+SOURCEPATH ../data
+START RESOURCE mpgrammtmuidata.rss
+TARGETPATH /resource/messaging
+HEADER
+END
+
+SOURCEPATH ../src
+SOURCE mtmuidata.cpp
+
+LIBRARY euser.lib
+LIBRARY mtur.lib
+LIBRARY fbscli.lib
+
+NOEXPORTLIBRARY
+EXPORTUNFROZEN

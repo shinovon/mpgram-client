@@ -1,0 +1,19 @@
+TARGET mpgrammtmuninstaller.exe
+TARGETTYPE exe
+UID 0 0x20292B7C
+
+CAPABILITY all -tcb
+
+SYSTEMINCLUDE \epoc32\include
+SYSTEMINCLUDE \epoc32\include\mw
+SYSTEMINCLUDE \epoc32\include\platform
+SYSTEMINCLUDE \epoc32\include\platform\mw
+
+USERINCLUDE ../inc
+
+SOURCEPATH ../src
+SOURCE uninstaller.cpp
+
+LIBRARY euser.lib
+LIBRARY mtur.lib
+LIBRARY msgs.lib

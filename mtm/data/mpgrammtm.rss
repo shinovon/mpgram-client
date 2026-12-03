@@ -1,0 +1,53 @@
+#include <mtmconfig.rh>
+
+RESOURCE MTM_INFO_FILE
+{
+	mtm_type_uid = 0x20292B78;
+	technology_type_uid = 0x20292B7D;
+	components =
+	{
+		MTM_COMPONENT_V2
+		{
+			human_readable_name = "Via MPGram";
+			component_uid = KUidMtmServerComponentVal;
+			entry_point = 1;
+			version = VERSION_V2 {};
+			filename = "mpgrammtmserver.dll";
+		},
+		MTM_COMPONENT_V2
+		{
+			human_readable_name = "Via MPGram";
+			component_uid = KUidMtmClientComponentVal;
+			entry_point = 1;
+			version = VERSION_V2 {};
+			filename = "mpgrammtm.dll";
+		},
+		MTM_COMPONENT_V2
+		{
+			human_readable_name = "Via MPGram";
+			component_uid = KUidMtmUiComponentVal;
+			entry_point = 1;
+			version = VERSION_V2 {};
+			filename = "mpgrammtmui.dll";
+		},
+		MTM_COMPONENT_V2
+		{
+			human_readable_name = "Via MPGram";
+			component_uid = KUidMtmUiDataComponentVal;
+			entry_point = 1;
+			version = VERSION_V2 {};
+			filename = "mpgrammtmuidata.dll";
+		}
+	};
+}
+
+RESOURCE MTM_CAPABILITIES
+{
+	send_capability = 1;
+	body_capability = 1;
+}
+
+RESOURCE MTM_SECURITY_CAPABILITY_SET
+{
+	capabilities = { };
+}

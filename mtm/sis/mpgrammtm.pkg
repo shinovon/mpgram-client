@@ -1,0 +1,22 @@
+&EN
+
+#{"MPGram MTM"}, (0x20292B78), 0, 5, 0, TYPE=SA
+
+[0x102032BE], 0, 0, 0, {"Series60ProductID"}
+[0x102752AE], 0, 0, 0, {"Series60ProductID"}
+[0x1028315F], 0, 0, 0, {"Series60ProductID"}
+
+%{"nnproject"}
+:"nnproject"
+
+"$(EPOCROOT)epoc32\release\$(PLATFORM)\$(TARGET)\mpgrammtmuninstaller.exe"-"c:\sys\bin\mpgrammtmuninstaller.exe", FR, RR, RW
+
+"$(EPOCROOT)epoc32\release\$(PLATFORM)\$(TARGET)\mpgrammtmuidata.dll"-"c:\sys\bin\mpgrammtmuidata.dll"
+"$(EPOCROOT)epoc32\release\$(PLATFORM)\$(TARGET)\mpgrammtmui.dll"-"c:\sys\bin\mpgrammtmui.dll"
+"$(EPOCROOT)epoc32\release\$(PLATFORM)\$(TARGET)\mpgrammtm.dll"-"c:\sys\bin\mpgrammtm.dll"
+
+"$(EPOCROOT)epoc32\data\z\resource\messaging\mpgrammtmui.rsc"-"c:\resource\messaging\mpgrammtmui.rsc"
+"$(EPOCROOT)epoc32\data\z\resource\messaging\mpgrammtmuidata.rsc"-"c:\resource\messaging\mpgrammtmuidata.rsc"
+"$(EPOCROOT)epoc32\data\z\resource\messaging\mtm\mpgrammtm.rsc"-"c:\resource\messaging\mtm\mpgrammtm.rsc"
+
+"$(EPOCROOT)epoc32\release\$(PLATFORM)\$(TARGET)\mpgrammtminstaller.exe"-"c:\sys\bin\mpgrammtminstaller.exe", FR, RI, RW

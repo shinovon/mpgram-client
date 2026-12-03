@@ -1,0 +1,33 @@
+TARGET mpgrammtmui.dll
+TARGETTYPE dll
+UID 0x10003c60 0x20292B79
+
+CAPABILITY all -tcb
+
+SYSTEMINCLUDE \epoc32\include
+SYSTEMINCLUDE \epoc32\include\mw
+SYSTEMINCLUDE \epoc32\include\platform
+SYSTEMINCLUDE \epoc32\include\platform\mw
+
+USERINCLUDE ../inc
+
+SOURCEPATH ../data
+START RESOURCE mpgrammtmui.rss
+TARGETPATH resource/messaging
+HEADER
+END
+
+SOURCEPATH ../src
+SOURCE mtmui.cpp
+SOURCE launcher.cpp
+
+LIBRARY euser.lib
+LIBRARY mtur.lib
+LIBRARY msgs.lib
+LIBRARY efsrv.lib
+LIBRARY charconv.lib
+LIBRARY apgrfx.lib
+LIBRARY ws32.lib
+
+NOEXPORTLIBRARY
+EXPORTUNFROZEN

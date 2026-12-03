@@ -1,0 +1,9 @@
+PRJ_PLATFORMS
+DEFAULT
+
+PRJ_MMPFILES
+mtmuidata.mmp
+mtmui.mmp
+mtm.mmp
+installer.mmp
+uninstaller.mmp

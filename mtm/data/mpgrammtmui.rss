@@ -1,0 +1,5 @@
+#include <eikon.rh>
+
+NAME MPMU
+
+RESOURCE RSS_SIGNATURE {}

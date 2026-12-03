@@ -1,0 +1,35 @@
+TARGET mpgrammtm.dll
+TARGETTYPE dll
+UID 0x10003c5f 0x20292B78
+
+CAPABILITY all -tcb
+
+SYSTEMINCLUDE \epoc32\include
+SYSTEMINCLUDE \epoc32\include\mw
+SYSTEMINCLUDE \epoc32\include\platform
+SYSTEMINCLUDE \epoc32\include\platform\mw
+
+USERINCLUDE ../inc
+
+SOURCEPATH ../data
+START RESOURCE mpgrammtm.rss
+TARGETPATH resource/messaging/mtm
+HEADER
+END
+
+SOURCEPATH ../src
+SOURCE mtm.cpp
+SOURCE launcher.cpp
+
+SOURCEPATH ../src
+
+LIBRARY euser.lib
+LIBRARY mtur.lib
+LIBRARY msgs.lib
+LIBRARY efsrv.lib
+LIBRARY charconv.lib
+LIBRARY apgrfx.lib
+LIBRARY ws32.lib
+
+NOEXPORTLIBRARY
+EXPORTUNFROZEN
