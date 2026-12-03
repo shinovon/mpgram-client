@@ -5895,7 +5895,7 @@ public class MP extends MIDlet
 		writeTo = id;
 		replyTo = "0".equals(reply) ? null : reply;
 		edit = editId;
-		sendFile = null;
+		sendFile = file;
 		fwdPeer = fwdPeerId;
 		fwdMsg = fwdMsgId;
 
@@ -5920,7 +5920,7 @@ public class MP extends MIDlet
 //#ifndef NO_FILE
 		// file
 
-		s = new StringItem(null, L[LFile_Prefix].concat(L[LNotSelected]));
+		s = new StringItem(null, L[LFile_Prefix].concat(file != null ? file : L[LNotSelected]));
 		s.setLayout(Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
 		f.append(fileLabel = s);
 
