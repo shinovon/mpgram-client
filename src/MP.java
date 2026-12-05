@@ -6934,7 +6934,7 @@ public class MP extends MIDlet
 
 //			int contentLength = 0;
 //			if (text != null) {
-//				contentLength += 43 + 10 + boundaryLength + text.getBytes("UTF-8").length;
+//				contentLength += 43 + 10 + boundaryLength + text.getBytes(encoding).length;
 //			}
 			if (fileSrc != null) {
 				if (chunkedUpload) {
@@ -6946,7 +6946,7 @@ public class MP extends MIDlet
 					file = (FileConnection) Connector.open((String) fileSrc);
 					fileTotal = (int) file.fileSize();
 				}
-//				contentLength += 55 + 1 + 10 + boundaryLength + file.getName().getBytes("UTF-8").length + fileTotal;
+//				contentLength += 55 + 1 + 10 + boundaryLength + file.getName().getBytes(encoding).length + fileTotal;
 			}
 //			contentLength += boundaryLength + 4;
 //			http.setRequestProperty("Content-Length", String.valueOf(contentLength));
@@ -6960,7 +6960,7 @@ public class MP extends MIDlet
 					httpOut.write("Content-Disposition: form-data; name=\"text\"".getBytes());
 					httpOut.write(CRLF);
 					httpOut.write(CRLF);
-					byte[] b = text.getBytes("UTF-8");
+					byte[] b = text.getBytes(encoding);
 					httpOut.write(b);
 					httpOut.write(CRLF);
 				}
@@ -6978,9 +6978,9 @@ public class MP extends MIDlet
 					httpOut.write(CRLF);
 					httpOut.write("Content-Disposition: form-data; name=\"file\"; filename=\"".getBytes());
 					if (file != null) {
-						httpOut.write(file.getName().getBytes("UTF-8"));
+						httpOut.write(file.getName().getBytes(encoding));
 					} else {
-						httpOut.write(((VoiceBufferStream) fileSrc).name.getBytes("UTF-8"));
+						httpOut.write(((VoiceBufferStream) fileSrc).name.getBytes(encoding));
 					}
 					httpOut.write((byte) '"');
 					httpOut.write(CRLF);
