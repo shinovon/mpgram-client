@@ -94,6 +94,7 @@ Post-release todo:
 - [x] polls
 - [x] view avatar full-screen
 - [x] integration with gh2me
+- [x] mtm
 - [ ] built-in camera
 - [ ] user friendly error messages
 - [ ] file picker preview
@@ -107,4 +108,5 @@ Post-release todo:
 - [ ] integration with mahomaps
 - [ ] switch ids from string to long
 - [ ] message reacts
-- [ ] mtm
+- [ ] chat list options
+- [ ] mark chat as read option
