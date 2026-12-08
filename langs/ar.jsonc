@@ -190,7 +190,6 @@
 	"Code": "رمز",
 	"CloudPassword": " كلمة المرور السحابية",
 	"Captcha": "Captcha",
-	"Auth_Btn": "مصادقة",
 	"InvalidCode_Alert": "الرمز غير صالح !", 
 	"CodeExpired_Alert": "الرمز منتهي الصلاحية",
 	"Auth_Hint1": "(اتركه فارغًا إذا كنت تستخدم mp.nnproject.cc أو إذا لم يكن للنموذج الخاص بك كلمة مرور)",
@@ -198,7 +197,6 @@
 	"InvalidPhoneNumber_Alert": "رقم هاتف غير صالح!",
 	"InvalidCaptcha_Alert": "captcha غير صالحة!",
 	"CloudPasswordEmpty_Alert": "كلمة المرور السحابية لا يمكن ان تكون فارغة!",
-	"CreateNewSession_Btn": "انشاء جلسة جديدة", 
 	"ImportSession_Btn": "استيراد جلسة موجودة", 
 	"InvalidPassword_Alert": "كلمة مرور غير صالحة!",
 	"LoginDisabled_Alert": "هذا النموذج لا يدعم انشاء الجلسة باستخدام API!",
@@ -383,7 +381,6 @@
 	"OlderMessages": "الرسائل الاقدم",
 	"NewerMessages": "الرسائل الاحدث",
 	"SavedMessages": "Saved messages", // Untranslated
-	"SomeoneIsTyping": "Someone is typing...", // Untranslated
 	"Typing": "typing...", // Untranslated
 	"_isTyping": "% is typing..", // Untranslated
 	"_areTyping": "% and % are typing...", // Untranslated

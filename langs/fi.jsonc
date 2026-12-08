@@ -190,7 +190,6 @@
 	"Code": "Koodi",
 	"CloudPassword": "Pilvisalasana",
 	"Captcha": "Captcha",
-	"Auth_Btn": "Kirjaudu",
 	"InvalidCode_Alert": "Väärä koodi!",
 	"CodeExpired_Alert": "Koodi vanhentui!",
 	"Auth_Hint1": "(jätä tyhjäksi jos käytät palvelinta mp.nnproject.cc tai jos palvelimesi ei vaadi salasanaa)",
@@ -198,7 +197,6 @@
 	"InvalidPhoneNumber_Alert": "Puhelinnumero ei kelpaa!",
 	"InvalidCaptcha_Alert": "Captcha-vastaus ei kelpaa!",
 	"CloudPasswordEmpty_Alert": "Pilvisalasana vaaditaan!",
-	"CreateNewSession_Btn": "Uusi istunto",
 	"ImportSession_Btn": "Tuo istunto",
 	"InvalidPassword_Alert": "Väärä salasana!",
 	"LoginDisabled_Alert": "Palvelin ei tue istunnon luomista rajapinnan kautta!",
@@ -383,7 +381,6 @@
 	"OlderMessages": "Vanhemmat viestit",
 	"NewerMessages": "Uudemmat viestit",
 	"SavedMessages": "Tallennetut viestit",
-	"SomeoneIsTyping": "Joku kirjoittaa...",
 	"Typing": "kirjoittaa...",
 	"_isTyping": "% is typing..", // Untranslated
 	"_areTyping": "% and % are typing...", // Untranslated

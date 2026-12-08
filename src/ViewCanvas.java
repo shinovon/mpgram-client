@@ -1,6 +1,6 @@
 /**
  * Copyright (c) 2021 Fyodor Ryzhov
- * Copyright (c) 2024-2025 Arman Jussupgaliyev
+ * Copyright (c) 2024-2026 Arman Jussupgaliyev
  */
 import javax.microedition.lcdui.Alert;
 import javax.microedition.lcdui.AlertType;

@@ -190,7 +190,6 @@
 	"Code": "Код",
 	"CloudPassword": "Хмарний пароль",
 	"Captcha": "Капча",
-	"Auth_Btn": "Авторизуватися",
 	"InvalidCode_Alert": "Неправильний код!",
 	"CodeExpired_Alert": "Код минув!",
 	"Auth_Hint1": "(leave empty if using mp.nnproject.cc or your instance doesn't have a password)", // Untranslated
@@ -198,7 +197,6 @@
 	"InvalidPhoneNumber_Alert": "Invalid phone number!", // Untranslated
 	"InvalidCaptcha_Alert": "Invalid captcha!", // Untranslated
 	"CloudPasswordEmpty_Alert": "Cloud password can't be empty!", // Untranslated
-	"CreateNewSession_Btn": "Create new session", // Untranslated
 	"ImportSession_Btn": "Import existing session", // Untranslated
 	"InvalidPassword_Alert": "Invalid password!", // Untranslated
 	"LoginDisabled_Alert": "This instance does not support session creation with API!", // Untranslated
@@ -383,7 +381,6 @@
 	"OlderMessages": "Нові повідомлення",
 	"NewerMessages": "Старі повідомлення",
 	"SavedMessages": "Saved messages", // Untranslated
-	"SomeoneIsTyping": "Someone is typing...", // Untranslated
 	"Typing": "typing...", // Untranslated
 	"_isTyping": "% is typing..", // Untranslated
 	"_areTyping": "% and % are typing...", // Untranslated

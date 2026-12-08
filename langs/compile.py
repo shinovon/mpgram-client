@@ -41,7 +41,12 @@ if not err:
         f.write("public interface LangConstants {\n")
         i = 1
         for s in en_json.keys():
-            f.write("\tint L" + s + " = " + str(i) + ";\n")
+            if s == "_":
+                continue
+            if s.endswith("_1") or s.endswith("_2") or (s.startswith("_") and (s.endswith("1") or s.endswith("2") or s.endswith("s") or s.endswith("sAgo"))):
+                f.write("\t/** @noinspection unused*/ int L" + s + " = " + str(i) + ";\n")
+            else:
+                f.write("\tint L" + s + " = " + str(i) + ";\n")
             i += 1
         f.write("\tint LLocaleStrings = " + str(len(en_json)) + ";\n")
         f.write("\tint Lmpgram = 0;\n")
@@ -109,7 +114,7 @@ if not err:
                 key = t.split(":")[0].split("\"")[1]
                 if not key in j.keys(): # new entry
                     print("Filled", key)
-                    if key == "_" or (key.endswith("_2") and not slavic):
+                    if key == "_" or (key.endswith("2") and not slavic):
                         lines.append(s)
                         continue
                     lines.append(s[:-1] + " // Untranslated\n")
@@ -124,7 +129,7 @@ if not err:
                             comment = comment[:-1] + ",\n"
                         break
 
-                if "Untranslated" in comment and (not key.endswith("_2") or not slavic):
+                if "Untranslated" in comment and not (slavic and key.endswith("2")):
                     if j[key] != en_json[key]:
                         print("Updated", key)
                     lines.append(s[:-1] + " // Untranslated\n")
