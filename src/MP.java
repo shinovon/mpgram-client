@@ -740,7 +740,14 @@ public class MP extends MIDlet
 		}
 
 		if (p != null) {
-			lang = (p.length() > 2 ? p.substring(0, 2) : p).toLowerCase();
+			p = p.toLowerCase();
+			if (p.indexOf("kk") != -1 || p.indexOf("kz") != -1) {
+				lang = "ru";
+			} else if (p.indexOf("zh") != -1 || p.indexOf("cn") != -1) {
+				lang = "zh-CN";
+			} else {
+				lang = (p.length() > 2 ? p.substring(0, 2) : p);
+			}
 		}
 //#endif
 
