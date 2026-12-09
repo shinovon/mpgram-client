@@ -517,6 +517,15 @@ public class ChatCanvas extends MPCanvas implements MPChat, Runnable {
 
 	public void closed(boolean destroy) {
 		super.closed(destroy);
+		if (destroy && keyboard != null && keyboard.isVisible()) {
+			keyboard.reset();
+			keyboard.hide();
+			keyboard.setListener(null);
+		}
+	}
+
+	public void hideNotify() {
+		super.hideNotify();
 //#ifndef NO_NOKIAUI
 		if (nokiaEditor != null) {
 			editorShown = false;
@@ -527,11 +536,6 @@ public class ChatCanvas extends MPCanvas implements MPChat, Runnable {
 			} catch (Throwable ignored) {}
 		}
 //#endif
-		if (destroy && keyboard != null && keyboard.isVisible()) {
-			keyboard.reset();
-			keyboard.hide();
-			keyboard.setListener(null);
-		}
 	}
 
 	public void showNotify() {
