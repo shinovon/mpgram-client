@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2025 Arman Jussupgaliyev
+Copyright (c) 2025-2026 Arman Jussupgaliyev
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -24,14 +24,25 @@ public class APIException extends RuntimeException {
 	String url;
 	int code;
 	Object response;
+	Exception cause;
 
+	// api error
 	public APIException(String url, int code, Object res) {
 		this.url = url;
 		this.code = code;
 		this.response = res;
 	}
+
+	// network error
+	public APIException(String url, Exception e) {
+		this.url = url;
+		this.cause = e;
+	}
 	
 	public String toString() {
+		if (cause != null) {
+			return cause.toString() + " on " + url;
+		}
 		return "APIException: " + code + " " + response + " on " + url;
 	}
 

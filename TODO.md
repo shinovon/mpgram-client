@@ -95,8 +95,8 @@ Post-release todo:
 - [x] view avatar full-screen
 - [x] integration with gh2me
 - [x] mtm
+- [x] user friendly error messages
 - [ ] built-in camera
-- [ ] user friendly error messages
 - [ ] file picker preview
 - [ ] count rms cache entries
 - [ ] cache music

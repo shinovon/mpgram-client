@@ -1594,6 +1594,7 @@ public class MP extends MIDlet
 								break;
 							}
 						} catch (APIException e) {
+							if (e.cause != null) throw e;
 							commandAction(backCmd, current);
 							display(errorAlert(e), null);
 							break;
@@ -2206,6 +2207,7 @@ public class MP extends MIDlet
 				try {
 					j = (JSONObject) api(sb.toString());
 				} catch (APIException e) {
+					if (e.cause != null) throw e;
 					// treat api errors as proper answers,
 					// since it will probably be a timeout error
 					if (e.response instanceof JSONObject) {
@@ -6227,6 +6229,71 @@ public class MP extends MIDlet
 
 	static Alert errorAlert(Exception e) {
 		e.printStackTrace();
+
+		// human-readable explanation for common IO errors // TODO unlocalized
+		String url = null;
+		if (e instanceof APIException && ((APIException) e).cause != null) {
+			url = ((APIException) e).url;
+			e = ((APIException) e).cause;
+			e.printStackTrace();
+		}
+		String res = null;
+		if (String.valueOf(e.toString()).indexOf("CertificateException") != -1) {
+			if (symbian || symbianJrt) {
+				res = "SSL/TLS connection failed. Make sure TLS patch is installed, correct date is set, and certificates are up to date.";
+			} else {
+				res = "SSL/TLS connection failed. Make sure server supports TLS 1.0, correct date is set and certificates are up to date.";
+			}
+		} else if (e instanceof IOException) {
+			String msg = e.getMessage();
+			if (msg != null) {
+				msg = msg.trim();
+				if (symbian || symbianJrt) {
+					if (msg.endsWith("-1")) {
+						res = "No connection found. Check network availability.";
+					} else if (msg.endsWith("-5")) {
+						res = "Failed to load some system component. Check installed patches or reboot.";
+					} else if (msg.endsWith("-33")) {
+						res = "Connection timed out. Try again.";
+					} else if (msg.endsWith("-34")) {
+						res = "Could not connect. Check network connection and try again.";
+					} else if (msg.endsWith("-36")) {
+						res = "Connection reset. Try again.";
+					} else if (msg.endsWith("-5120")) {
+						res = "Failed to resolve DNS name, check network connection or reboot the phone.";
+					}
+				} else if (series40 && msg.indexOf("Error in HTTP Operation") != -1) {
+					if (msg.indexOf("11") != -1) {
+						res = "Unsupported HTTP protocol version. Check server configuration.";
+					} else if (msg.indexOf("40") != -1) {
+						res = "Failed to resolve DNS name, check network connection or reboot the phone.";
+					} else if (msg.indexOf("52") != -1 || msg.indexOf("28") != -1) {
+						res = "Connection failed. Check network connection and try again.";
+					} else if (msg.indexOf("53") != -1) {
+						res = "Connection timed out. Try again.";
+					} else if (msg.indexOf("54") != -1) {
+						res = "Connection reset. Try again.";
+					} else if (msg.indexOf("60") != -1 || msg.indexOf("61") != -1) {
+						res = "SSL/TLS connection failed. Make sure server supports TLS 1.0, correct date is set and certificates are up to date.";
+					} else if (msg.indexOf("75") != -1 || msg.indexOf("50") != -1) {
+						res = "Destination unreachable. Check network connection.";
+					} else if (msg.indexOf("80") != -1 || msg.indexOf("81") != -1 || msg.indexOf("82") != -1 || msg.indexOf("83") != -1) {
+						res = "Network access point is not configured. Check connection settings.";
+					}
+				} else if (msg.indexOf("No Response Entries Available") != -1) {
+					res = "Open connections limit is reached. Reboot the phone.";
+				}
+			}
+		}
+		if (res != null) {
+			StringBuffer sb = new StringBuffer();
+			sb.append(res).append(" \n\nDetails: \n").append(e.toString());
+			if (url != null) {
+				sb.append(" on ").append(url);
+			}
+			return errorAlert(sb.toString());
+		}
+
 		if (!(e instanceof APIException)) {
 			return errorAlert(e == cancelException ? "Operation canceled" : e.toString());
 		}
@@ -6875,6 +6942,8 @@ public class MP extends MIDlet
 
 			threadConnections.put(hc, in = openInputStream(hc));
 			res = readResponse(in, hc, c, url);
+		} catch (IOException e) {
+			throw new APIException(url, e);
 		} finally {
 			threadConnections.remove(thread);
 			if (hc != null) {
@@ -7071,6 +7140,8 @@ public class MP extends MIDlet
 			} else {
 				res = parseJSON(readUtf(in, (int) hc.getLength()));
 			}
+		} catch (IOException e) {
+			throw new APIException(url, e);
 		} catch (RuntimeException e) {
 			if (c >= 400) {
 				String r = null;
