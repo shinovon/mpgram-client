@@ -209,6 +209,18 @@ public class UIDialog extends UIItem implements LangConstants {
 		return contentHeight = (fontHeight + 8) * (compact ? 1 : 2);
 	}
 
+	boolean action() {
+		if (unread != null && Integer.parseInt(unread) < MP.messagesLimit) {
+			((MPCanvas) container).removeCommand(MP.markAsReadCmd);
+			unread = null;
+			textRender = null;
+			unreadWidth = 0;
+		}
+
+		((ChatsCanvas) container).select(this);
+		return true;
+	}
+
 	boolean tap(int x, int y, boolean longTap) {
 		if (longTap) {
 			if (!showMessage || unread == null) return false;
@@ -223,6 +235,7 @@ public class UIDialog extends UIItem implements LangConstants {
 
 	void menuAction(int option) {
 		if (option == LMarkAsRead && unread != null) {
+			((MPCanvas) container).removeCommand(MP.markAsReadCmd);
 			unread = null;
 			textRender = null;
 			unreadWidth = 0;
@@ -230,15 +243,14 @@ public class UIDialog extends UIItem implements LangConstants {
 		}
 	}
 
-	boolean action() {
-		if (unread != null && Integer.parseInt(unread) < MP.messagesLimit) {
-			unread = null;
-			textRender = null;
-			unreadWidth = 0;
-		}
+	boolean grabFocus(int dir) {
+		if (unread != null) ((MPCanvas) container).addCommand(MP.markAsReadCmd);
+		return super.grabFocus(dir);
+	}
 
-		((ChatsCanvas) container).select(this);
-		return true;
+	void lostFocus() {
+		((MPCanvas) container).removeCommand(MP.markAsReadCmd);
+		super.lostFocus();
 	}
 
 }
