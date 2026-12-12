@@ -96,6 +96,8 @@ Post-release todo:
 - [x] integration with gh2me
 - [x] mtm
 - [x] user friendly error messages
+- [x] chat list options
+- [x] mark chat as read option
 - [ ] built-in camera
 - [ ] file picker preview
 - [ ] count rms cache entries
@@ -108,5 +110,3 @@ Post-release todo:
 - [ ] integration with mahomaps
 - [ ] switch ids from string to long
 - [ ] message reacts
-- [ ] chat list options
-- [ ] mark chat as read option

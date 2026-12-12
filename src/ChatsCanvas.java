@@ -50,6 +50,7 @@ public class ChatsCanvas extends MPCanvas {
 		addCommand(MP.backCmd);
 		addCommand(MP.foldersCmd);
 		addCommand(MP.refreshCmd);
+		addCommand(MP.markAsReadCmd);
 
 		if (!touch && !MP.noSelectCommand && (getWidth() > 176 || MP.series40)) {
 			addCommand(MP.canvasOkCmd);
@@ -159,6 +160,12 @@ public class ChatsCanvas extends MPCanvas {
 //		offsetDate = 0;
 		folder = folderId;
 		MP.midlet.start(MP.RUN_LOAD_FORM, this);
+	}
+
+	void markAsRead() {
+		if (focusedItem instanceof UIDialog) {
+			focusedItem.menuAction(LMarkAsRead);
+		}
 	}
 
 	void select(UIDialog dialog) {

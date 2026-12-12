@@ -338,6 +338,7 @@ public class MP extends MIDlet
 	static Command postCommentsCmd;
 	static Command removeStickerPackCmd;
 	static Command shareStickerPackCmd;
+	static Command markAsReadCmd;
 
 	static Command richTextLinkCmd;
 	static Command openImageCmd;
@@ -1007,6 +1008,7 @@ public class MP extends MIDlet
 		postCommentsCmd = new Command(L[LComments], Command.ITEM, 1);
 		removeStickerPackCmd = new Command(L[LRemove], Command.ITEM, 1);
 		shareStickerPackCmd = new Command(L[LShare], Command.ITEM, 1);
+		markAsReadCmd = new Command(L[LMarkAsRead], Command.ITEM, 1);
 
 		richTextLinkCmd = new Command(L[LLink_Cmd], Command.ITEM, 1);
 		openImageCmd = new Command(L[LViewImage], Command.ITEM, 1);
@@ -3035,6 +3037,13 @@ public class MP extends MIDlet
 			}
 			break;
 		}
+		case RUN_MARK_AS_READ: {
+			try {
+				Object[] params = (Object[]) param;
+				MP.api("readMessages&peer=" + params[0] + "&max=" + params[1]);
+			} catch (Exception ignored) {}
+			break;
+		}
 		}
 //		running--;
 	}
@@ -3300,6 +3309,10 @@ public class MP extends MIDlet
 			if (c == canvasOkCmd) {
 				//noinspection DataFlowIssue
 				((MPCanvas) d).key(-5, false);
+				return;
+			}
+			if (c == markAsReadCmd) {
+				((ChatsCanvas) d).markAsRead();
 				return;
 			}
 //#endif

@@ -59,6 +59,7 @@ public interface Constants {
 	int RUN_VOICE_LOOP = 38;
 	int RUN_VOICE_RECORDER = 39;
 	int RUN_SEND_VOTE = 40;
+	int RUN_MARK_AS_READ = 41;
 
 	long ZERO_CHANNEL_ID = -1000000000000L;
 

@@ -125,6 +125,7 @@
 	"Play_Item": "Oynat",
 	"RunBotAction": "Çalıştır",
 	"SaveHere": "Buraya kaydet",
+	"MarkAsRead": "Mark as read", // Untranslated
 	
 	// Chat form commands
 	"WriteMessage": "Mesaj yaz",

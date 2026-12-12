@@ -125,6 +125,7 @@
 	"Play_Item": "پخش",
 	"RunBotAction": "اجرا",
 	"SaveHere": "ذخیره در اینجا",
+	"MarkAsRead": "Mark as read", // Untranslated
 	
 	// Chat form commands
 	"WriteMessage": "نوشتن پیام",

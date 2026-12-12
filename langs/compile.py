@@ -97,7 +97,7 @@ if not err:
                             f.write(escape(t))
                     else:
                         f.write(escape(en_json[s]))
-                        print("Missing key:", s)
+                        #print("Missing key:", s)
                     f.write("\n")
 
         # regenerate source using en.jsonc as template

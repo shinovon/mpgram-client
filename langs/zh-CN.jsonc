@@ -125,6 +125,7 @@
 	"Play_Item": "播放",
 	"RunBotAction": "执行",
 	"SaveHere": "保存至此处",
+	"MarkAsRead": "Mark as read", // Untranslated
 	
 	// Chat form commands
 	"WriteMessage": "输入消息",

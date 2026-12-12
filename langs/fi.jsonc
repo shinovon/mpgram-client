@@ -125,6 +125,7 @@
 	"Play_Item": "Soita",
 	"RunBotAction": "Aloita",
 	"SaveHere": "Tallenna tänne",
+	"MarkAsRead": "Mark as read", // Untranslated
 	
 	// Chat form commands
 	"WriteMessage": "Kirjoita viesti",

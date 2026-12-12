@@ -125,6 +125,7 @@
 	"Play_Item": "Прайграць",
 	"RunBotAction": "Запусціць",
 	"SaveHere": "Захаваць сюды",
+	"MarkAsRead": "Mark as read", // Untranslated
 	
 	// Chat form commands
 	"WriteMessage": "Напісаць паведамленне",

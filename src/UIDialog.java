@@ -45,6 +45,7 @@ public class UIDialog extends UIItem implements LangConstants {
 	String unread;
 	boolean silent;
 	long date;
+	String msgId;
 
 	String titleRender;
 	String textRender;
@@ -57,6 +58,7 @@ public class UIDialog extends UIItem implements LangConstants {
 	boolean enableImage;
 	boolean imageLoaded;
 	int imageWidth;
+	boolean showMessage;
 
 	Font font;
 
@@ -64,6 +66,7 @@ public class UIDialog extends UIItem implements LangConstants {
 
 	UIDialog(JSONObject dialog, boolean showMessage) {
 		focusable = true;
+		this.showMessage = showMessage;
 
 		id = dialog.getString("id");
 
@@ -86,6 +89,7 @@ public class UIDialog extends UIItem implements LangConstants {
 
 			JSONObject msg = dialog.getObject("msg", null);
 			time = MP.localizeDate(date = msg.getLong("date"), 2);
+			msgId = msg.getString("id");
 
 			if (!peer.getBoolean("c", false)) {
 				if (msg.getBoolean("out", false) && !id.equals(MP.selfId)) {
@@ -206,7 +210,24 @@ public class UIDialog extends UIItem implements LangConstants {
 	}
 
 	boolean tap(int x, int y, boolean longTap) {
+		if (longTap) {
+			if (!showMessage || unread == null) return false;
+			((MPCanvas) container).showMenu(this, new int[] {
+					LMarkAsRead,
+					Integer.MIN_VALUE
+			});
+			return true;
+		}
 		return action();
+	}
+
+	void menuAction(int option) {
+		if (option == LMarkAsRead && unread != null) {
+			unread = null;
+			textRender = null;
+			unreadWidth = 0;
+			MP.midlet.start(MP.RUN_MARK_AS_READ, new String[] { id, msgId } );
+		}
 	}
 
 	boolean action() {

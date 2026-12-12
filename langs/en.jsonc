@@ -125,6 +125,7 @@
 	"Play_Item": "Play",
 	"RunBotAction": "Run",
 	"SaveHere": "Save here",
+	"MarkAsRead": "Mark as read",
 	
 	// Chat form commands
 	"WriteMessage": "Write message",

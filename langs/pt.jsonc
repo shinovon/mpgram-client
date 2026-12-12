@@ -125,6 +125,7 @@
 	"Play_Item": "Reproduzir", 
 	"RunBotAction": "Executar",
 	"SaveHere": "Salvar aqui",
+	"MarkAsRead": "Mark as read", // Untranslated
 	
 	// Chat form commands
 	"WriteMessage": "Escrever mensagem",

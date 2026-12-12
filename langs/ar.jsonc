@@ -125,6 +125,7 @@
 	"Play_Item": "تشغيل", 
 	"RunBotAction": "Run", // Untranslated
 	"SaveHere": "Save here", // Untranslated
+	"MarkAsRead": "Mark as read", // Untranslated
 	
 	// Chat form commands
 	"WriteMessage": "كتابة رسالة",
