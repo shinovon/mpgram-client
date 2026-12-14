@@ -1195,6 +1195,7 @@ public class MP extends MIDlet
 		// load main form
 		if (user == null || userState < 3) {
 			display(mainDisplayable = authForm);
+//#ifdef NO_NOKIAUI
 			// show network access settings on blackberry
 			if (blackberry && blackberryNetwork == -1) {
 				Alert a = new Alert(L[Lmpgram]);
@@ -1206,9 +1207,10 @@ public class MP extends MIDlet
 				display(a, current);
 				return;
 			}
+//#endif
 //#ifndef NO_NOTIFY
 //#ifndef NO_NOKIAUI
-			else if (notifyMethod == 3 && symbianJrt && !checkClass("org.pigler.api.PiglerAPI")) {
+			if (notifyMethod == 3 && symbianJrt && !checkClass("org.pigler.api.PiglerAPI")) {
 				display(alert(null, L[LPiglerNotAvailable_Alert], AlertType.WARNING), current);
 			}
 //#endif
@@ -2906,9 +2908,11 @@ public class MP extends MIDlet
 					p = Manager.createPlayer(openHttpConnection(url.toString()).openInputStream(),
 							media.getString("mime", "audio/mpeg"));
 				} else { // pass url
+//#ifdef NO_NOKIAUI
 					if (blackberry && blackberryNetwork == 1) {
 						url.append(";deviceside=true;interface=wifi");
 					}
+//#endif
 					if (symbian && !symbianJrt && url.charAt(4) == 's') {
 						// 9.2 and earlier do not support https protocol in jsr135
 						url.deleteCharAt(4);
@@ -3041,9 +3045,11 @@ public class MP extends MIDlet
 				if (method == 2) { // pass connector stream
 					p = Manager.createPlayer(openHttpConnection(url.toString()).openInputStream(), "audio/mpeg");
 				} else { // pass url
+//#ifdef NO_NOKIAUI
 					if (blackberry && blackberryNetwork == 1) {
 						url.append(";deviceside=true;interface=wifi");
 					}
+//#endif
 					if (symbian && !symbianJrt && url.charAt(4) == 's') {
 						// 9.2 and earlier do not support https protocol in jsr135
 						url.deleteCharAt(4);
@@ -3654,11 +3660,11 @@ public class MP extends MIDlet
 				}
 
 				display(settingsForm);
-				if (blackberry && blackberryNetwork == -1) {
-					try {
-						display.setCurrentItem(networkChoice);
-					} catch (Exception ignored) {}
-				}
+//				if (blackberry && blackberryNetwork == -1) {
+//					try {
+//						display.setCurrentItem(networkChoice);
+//					} catch (Exception ignored) {}
+//				}
 				return;
 			}
 			if (c == backCmd) {
@@ -3757,8 +3763,10 @@ public class MP extends MIDlet
 						}
 //#endif
 
+//#ifdef NO_NOKIAUI
 						if (networkChoice != null)
 							blackberryNetwork = networkChoice.getSelectedIndex();
+//#endif
 
 						i = 0;
 //#ifndef NO_ZIP
@@ -4540,6 +4548,7 @@ public class MP extends MIDlet
 			confirmationParam = null;
 			return;
 		}
+//#ifdef NO_NOKIAUI
 		if (c == bbWifiCmd) {
 			blackberryNetwork = 1;
 			display(current);
@@ -4550,6 +4559,7 @@ public class MP extends MIDlet
 			display(current);
 			return;
 		}
+//#endif
 		if (c == backCmd || c == cancelCmd) {
 			// cancel dialogs
 			if (c == cancelCmd) {
@@ -5702,6 +5712,7 @@ public class MP extends MIDlet
 			beh.addCommand(backCmd);
 			beh.setCommandListener(this);
 
+//#ifdef NO_NOKIAUI
 			if (blackberry) {
 				networkChoice = new ChoiceGroup(L[LNetworkAccess], Choice.POPUP, new String[] {
 						L[LMobileData],
@@ -5711,6 +5722,7 @@ public class MP extends MIDlet
 				networkChoice.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
 				beh.append(networkChoice);
 			}
+//#endif
 
 			behChoice = new ChoiceGroup("", Choice.MULTIPLE, new String[] {
 //#ifndef NO_ZIP
@@ -7316,9 +7328,11 @@ public class MP extends MIDlet
 
 	private static HttpConnection openHttpConnection(String url) throws IOException {
 		System.out.println(url);
+//#ifdef NO_NOKIAUI
 		if (blackberry && blackberryNetwork == 1) {
 			url = url.concat(";deviceside=true;interface=wifi");
 		}
+//#endif
 		boolean u = url.indexOf("method=updates") != -1
 				|| url.indexOf("method=notifications") != -1
 				|| url.indexOf(OTA_URL) != -1;
