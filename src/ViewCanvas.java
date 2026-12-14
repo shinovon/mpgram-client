@@ -74,9 +74,9 @@ public class ViewCanvas extends Canvas implements Runnable, LangConstants {
 			if (qr) {
 				touchCtrlShown = false;
 				Thread.sleep(5000);
-				if (MP.display.getCurrent() == this) {
-					MP.midlet.start(MP.RUN_AUTH, this);
-				}
+//				if (MP.display.getCurrent() == this) {
+				MP.midlet.start(MP.RUN_AUTH, this);
+//				}
 			}
 		} catch (OutOfMemoryError e) {
 			MP.emergencyGc();

@@ -635,7 +635,9 @@ public class ChatForm extends MPForm implements MPChat, Runnable {
 							|| ("image/webp".equals(t) && "sticker.webp".equals(media.getString("name", null)))) {
 						// sticker
 						ImageItem img = new ImageItem(sb.toString(), null, 0, "");
-						img.setLayout(Item.LAYOUT_LEFT | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
+						try {
+							img.setLayout(Item.LAYOUT_LEFT | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
+						} catch (Exception ignore) {}
 						img.setItemCommandListener(MP.midlet);
 						safeInsert(thread, insert++, lastItem = img);
 						
