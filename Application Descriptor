@@ -17,10 +17,10 @@ MIDlet-Version: 1.7.1
 Manifest-Version: 1.0
 Navi-Key-Hidden: true
 Nokia-MIDlet-Splash-Screen-Image: suppress
+Nokia-MIDlet-Launch-Params: url
 Nokia-MIDlet-On-Screen-Keypad: no
 progressive_download: enabled
 LGE-MIDlet-On-Screen-Keypad: no
 MIDlet-Icon: /m.png
 MicroEdition-Profile: MIDP-2.0
 MIDlet-Permissions: javax.microedition.io.Connector.http
-Nokia-MIDlet-Launch-Params: url
