@@ -6289,7 +6289,6 @@ public class MP extends MIDlet
 				res = "SSL/TLS connection failed. Make sure server supports TLS 1.0, correct date is set and certificates are up to date.";
 			}
 		} else if (e instanceof IOException) {
-			// TODO suggest to change network mode on blackberry
 			String msg = e.getMessage();
 			if (msg != null) {
 				msg = msg.trim();
@@ -6324,6 +6323,12 @@ public class MP extends MIDlet
 						res = "Destination unreachable. Check network connection.";
 					} else if (msg.indexOf("80") != -1 || msg.indexOf("81") != -1 || msg.indexOf("82") != -1 || msg.indexOf("83") != -1) {
 						res = "Network access point is not configured. Check connection settings.";
+					}
+				} else if (blackberry) {
+					if (msg.indexOf("Wi-Fi") != -1 || msg.indexOf("APN") != -1
+							|| msg.indexOf("Tunnel failed") != -1 || msg.indexOf("radio") != -1) {
+						// TODO suggest to change network mode
+						res = "Wrong network mode or no connection available. Check network access in behavior settings.";
 					}
 				} else if (msg.indexOf("No Response Entries Available") != -1) {
 					res = "Open connections limit is reached. Reboot the phone.";
@@ -6380,7 +6385,7 @@ public class MP extends MIDlet
 			sb.append(" \nStack trace: \n").append(stackTrace);
 		}
 
-		Alert a = new Alert(symbian ? L[Lmpgram] : "");
+		Alert a = new Alert(symbian && !symbianJrt ? L[Lmpgram] : "");
 		a.setType(AlertType.ERROR);
 		a.setString(sb.toString());
 		a.setTimeout(4000);
