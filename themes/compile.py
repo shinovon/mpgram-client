@@ -21,6 +21,9 @@ enum_colors = {
     "CHAT_SEND_ICON": 14,
     "CHAT_INPUT_BORDER": 15,
     "CHAT_SCROLLBAR": 16,
+    "CHAT_TITLE_PANEL_BG": 17,
+    "CHAT_TITLE_PANEL_FG": 18,
+    "CHAT_TITLE_PANEL_BORDER": 19,
 
     "MESSAGE_BG": 20,
     "MESSAGE_OUT_BG": 21,

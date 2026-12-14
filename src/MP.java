@@ -6286,6 +6286,7 @@ public class MP extends MIDlet
 				res = "SSL/TLS connection failed. Make sure server supports TLS 1.0, correct date is set and certificates are up to date.";
 			}
 		} else if (e instanceof IOException) {
+			// TODO suggest to change network mode on blackberry
 			String msg = e.getMessage();
 			if (msg != null) {
 				msg = msg.trim();
@@ -6328,7 +6329,7 @@ public class MP extends MIDlet
 		}
 		if (res != null) {
 			StringBuffer sb = new StringBuffer();
-			sb.append(res).append(" \n\nDetails: \n").append(e.toString());
+			sb.append(res).append(" \n\nDetails: \n").append(e);
 			if (url != null) {
 				sb.append(" on ").append(url);
 			}

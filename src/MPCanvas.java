@@ -169,6 +169,9 @@ abstract class MPCanvas extends Canvas implements LangConstants {
 				colors[ChatCanvas.COLOR_CHAT_INPUT_ICON] = 0x6A7580;
 				colors[ChatCanvas.COLOR_CHAT_SEND_ICON] = 0x5288C1;
 				colors[ChatCanvas.COLOR_CHAT_INPUT_BORDER] = 0x01C272D;
+				colors[ChatCanvas.COLOR_CHAT_TITLE_PANEL_BG] = 0x17212B;
+				colors[ChatCanvas.COLOR_CHAT_TITLE_PANEL_FG] = 0xFFFFFF;
+				colors[ChatCanvas.COLOR_CHAT_TITLE_PANEL_BORDER] = 0x0A121B;
 
 				colors[UIMessage.COLOR_MESSAGE_BG] = 0x182533;
 				colors[UIMessage.COLOR_MESSAGE_OUT_BG] = 0x2B5278;

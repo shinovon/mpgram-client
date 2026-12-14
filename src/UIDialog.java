@@ -152,7 +152,7 @@ public class UIDialog extends UIItem implements LangConstants {
 					senderRender = sender = UILabel.ellipsis(this.sender, font, (w - tx) >> 1).concat(": ");
 					senderWidth = font.stringWidth(sender);
 				}
-				if (!focus) g.setColor(MPCanvas.colors[COLOR_CHATS_ITEM_MEDIA]);
+				if (!focus) g.setColor(MPCanvas.colors[focus ? COLOR_CHATS_ITEM_HIGHLIGHT_FG : COLOR_CHATS_ITEM_MEDIA]);
 				g.drawString(sender, x + tx, y + fontHeight + 10, 0);
 				tx += senderWidth;
 			}
@@ -172,7 +172,7 @@ public class UIDialog extends UIItem implements LangConstants {
 					int uw = unreadWidth == 0 ? 0 : (unreadWidth + 8);
 					textRender = text = UILabel.ellipsis(this.text, font, w - tx - 4 - uw);
 				}
-				if (!focus) g.setColor(MPCanvas.colors[media ? COLOR_CHATS_ITEM_MEDIA : COLOR_CHATS_ITEM_TEXT]);
+				g.setColor(MPCanvas.colors[focus ? COLOR_CHATS_ITEM_HIGHLIGHT_FG : media ? COLOR_CHATS_ITEM_MEDIA : COLOR_CHATS_ITEM_TEXT]);
 				g.drawString(text, x + tx, y + fontHeight + 10, 0);
 			}
 		}
