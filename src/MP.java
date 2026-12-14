@@ -3648,426 +3648,7 @@ public class MP extends MIDlet
 		{ // settings
 			if (c == settingsCmd) {
 				if (settingsForm == null) {
-					Form f = settingsForm = new Form(L[LSettings]);
-					f.addCommand(backCmd);
-					f.setCommandListener(this);
-					StringItem s;
-					int i;
-
-
-//#ifndef NO_LANGS
-					langChoice = new ChoiceGroup(L[LLanguage], Choice.POPUP, LANGS[1], null);
-					for (i = 0; i < LANGS[0].length; ++i) {
-						if (lang.equals(LANGS[0][i])) {
-							langChoice.setSelectedIndex(i, true);
-							break;
-						}
-					}
-					langChoice.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
-					f.append(langChoice);
-//#endif
-
-					// UI
-					{
-						Form ui = settingsUiForm = new Form(L[LSettings]);
-						ui.addCommand(backCmd);
-						ui.setCommandListener(this);
-
-//#ifndef NO_CHAT_CANVAS
-						themeChoice = new ChoiceGroup(L[LTheme], Choice.POPUP, THEMES[1], null);
-						for (i = 0; i < THEMES[0].length; ++i) {
-							if (theme.equals(THEMES[0][i])) {
-								themeChoice.setSelectedIndex(i, true);
-								break;
-							}
-						}
-						themeChoice.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
-						ui.append(themeChoice);
-
-//#ifndef NO_FILE
-						wallpaperPathField = new TextField(L[LChatWallpaper], wallpaperPath, 500, TextField.ANY);
-						wallpaperPathField.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
-						ui.append(wallpaperPathField);
-
-						s = new StringItem(null, "...", Item.BUTTON);
-						s.setDefaultCommand(wallpaperPathCmd);
-						s.setItemCommandListener(this);
-						s.setLayout(Item.LAYOUT_LEFT | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
-						ui.append(s);
-//#endif
-//#endif
-
-						uiChoice = new ChoiceGroup("", Choice.MULTIPLE, new String[] {
-//#ifndef NO_CHAT_CANVAS
-								L[LLegacyUI],
-//#endif
-								L[LReversedChat],
-//#ifndef NO_CHAT_CANVAS
-								L[LChatAvatar],
-//#endif
-								L[LShowChatStatus],
-								L[LShowMedia],
-								L[LBuiltinImageViewer],
-								L[LLargeMusicCover],
-//#ifndef NO_CHAT_CANVAS
-//#ifndef NO_EMOJI
-								L[LShowEmoji],
-//#endif
-								L[LFastScrolling],
-//#endif
-								L[L12HourTimeFormat],
-						}, null);
-						i = 0;
-//#ifndef NO_CHAT_CANVAS
-						uiChoice.setSelectedIndex(i++, legacyChatUI);
-//#endif
-						uiChoice.setSelectedIndex(i++, reverseChat);
-//#ifndef NO_CHAT_CANVAS
-						uiChoice.setSelectedIndex(i++, chatAvatar);
-//#endif
-						uiChoice.setSelectedIndex(i++, chatStatus);
-						uiChoice.setSelectedIndex(i++, showMedia);
-						uiChoice.setSelectedIndex(i++, useView);
-						uiChoice.setSelectedIndex(i++, fullPlayerCover);
-//#ifndef NO_CHAT_CANVAS
-//#ifndef NO_EMOJI
-						uiChoice.setSelectedIndex(i++, emoji);
-//#endif
-						uiChoice.setSelectedIndex(i++, fastScrolling);
-//#endif
-						uiChoice.setSelectedIndex(i, time12);
-						uiChoice.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
-						ui.append(uiChoice);
-
-						legacyUiChoice = new ChoiceGroup(L[LLegacyUISettings], Choice.MULTIPLE, new String[] {
-								L[LFocusNewMessages],
-								L[LChatTextField],
-						}, null);
-
-						i = 0;
-						legacyUiChoice.setSelectedIndex(i++, focusNewMessages);
-						legacyUiChoice.setSelectedIndex(i, chatField);
-						ui.append(legacyUiChoice);
-
-						photoSizeGauge = new Gauge(L[LThumbnailsSize], true, 64, Math.min(64, photoSize / 8));
-						photoSizeGauge.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
-						ui.append(photoSizeGauge);
-
-						stickerPreviewSizeGauge = new Gauge(L[LStickerPreviewSize], true, 32, Math.min(32, stickerPreviewSize / 8));
-						stickerPreviewSizeGauge.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
-						ui.append(stickerPreviewSizeGauge);
-
-						chatsGauge = new Gauge(L[LChatsCount], true, 50, chatsLimit);
-						chatsGauge.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
-						ui.append(chatsGauge);
-
-						msgsGauge = new Gauge(L[LMessagesCount], true, 50, messagesLimit);
-						msgsGauge.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
-						ui.append(msgsGauge);
-
-						chatsFontSizeCoice = new ChoiceGroup(L[LChatsListFontSize], Choice.POPUP, new String[] {
-								L[LDefault],
-								L[LSmall],
-								L[LMedium]
-						}, null);
-						chatsFontSizeCoice.setSelectedIndex(chatsListFontSize, true);
-						ui.append(chatsFontSizeCoice);
-
-//#ifndef NO_CHAT_CANVAS
-						textMethodChoice = new ChoiceGroup(L[LKeyboard], Choice.POPUP, new String[] {
-								L[LAuto],
-								"Nokia UI",
-								"j2mekeyboard",
-								L[LFullscreenTextBox]
-						}, null);
-						textMethodChoice.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
-						textMethodChoice.setSelectedIndex(textMethod, true);
-						ui.append(textMethodChoice);
-
-						s = new StringItem(null, L[Lj2mekeyboardSettings]);
-						s.setLayout(Item.LAYOUT_LEFT | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
-						s.setFont(smallBoldFont);
-						ui.append(s);
-
-						s = new StringItem(null, L[LInputLanguages], Item.BUTTON);
-						s.setDefaultCommand(keyboardLanguagesCmd);
-						s.setItemCommandListener(this);
-						s.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
-						ui.append(s);
-//#endif
-					}
-					s = new StringItem(null, L[LUI], Item.BUTTON);
-					s.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
-					s.setItemCommandListener(this);
-					s.setDefaultCommand(settingsUiCmd);
-					f.append(s);
-
-//#ifndef NO_NOTIFY
-					// Notifications
-					{
-						Form notif = settingsNotifForm = new Form(L[LSettings]);
-						notif.addCommand(backCmd);
-						notif.setCommandListener(this);
-
-						notifyChoice = new ChoiceGroup("", ChoiceGroup.MULTIPLE, new String[] {
-								L[LEnableNotifications],
-								L[LEnableSound],
-								L[LEnableVibration],
-						}, null);
-						notifyChoice.setSelectedIndex(0, notifications);
-						notifyChoice.setSelectedIndex(1, notifySound);
-						notifyChoice.setSelectedIndex(2, notifyVibrate);
-						notifyChoice.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
-						notif.append(notifyChoice);
-
-						notifyMethodChoice = new ChoiceGroup(L[LNotificationMethod], ChoiceGroup.POPUP, new String[] {
-								L[LOff],
-								L[LAlertWindow],
-//#ifndef NO_NOKIAUI
-								"Nokia UI",
-								"Pigler API"
-//#endif
-						}, null);
-						notifyMethodChoice.setSelectedIndex(Math.min(notifyMethod, notifyMethodChoice.size() - 1), true);
-						notifyMethodChoice.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
-						notif.append(notifyMethodChoice);
-
-						notificationVolumeGauge = new Gauge(L[LVolume], true, 100, notificationVolume);
-						notificationVolumeGauge.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
-						notif.append(notificationVolumeGauge);
-
-						pushIntervalGauge = new Gauge(L[LPushInterval], true, 120, (int) (pushInterval / 1000));
-						pushIntervalGauge.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
-						notif.append(pushIntervalGauge);
-
-						pushBgIntervalGauge = new Gauge(L[LPushBackgroundInterval], true, 120, (int) (pushBgInterval / 1000));
-						pushBgIntervalGauge.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
-						notif.append(pushBgIntervalGauge);
-					}
-					s = new StringItem(null, L[LNotifications], Item.BUTTON);
-					s.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
-					s.setItemCommandListener(this);
-					s.setDefaultCommand(settingsNotifCmd);
-					f.append(s);
-//#endif
-
-					// Behavior
-					{
-						Form beh = settingsBehForm = new Form(L[LSettings]);
-						beh.addCommand(backCmd);
-						beh.setCommandListener(this);
-
-						if (blackberry) {
-							networkChoice = new ChoiceGroup(L[LNetworkAccess], Choice.POPUP, new String[] {
-									L[LMobileData],
-									L[LWiFi]
-							}, null);
-							networkChoice.setSelectedIndex(blackberryNetwork == -1 ? 0 : blackberryNetwork, true);
-							networkChoice.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
-							beh.append(networkChoice);
-						}
-
-						behChoice = new ChoiceGroup("", Choice.MULTIPLE, new String[] {
-//#ifndef NO_ZIP
-								L[LUseCompression],
-//#endif
-								L[LLoadMediaThumbnails],
-//#ifndef NO_AVATARS
-								L[LLoadAvatars],
-								L[LRoundAvatars],
-//#endif
-								L[LChatAutoUpdate],
-						}, null);
-						i = 0;
-//#ifndef NO_ZIP
-						behChoice.setSelectedIndex(i++, compress);
-//#endif
-						behChoice.setSelectedIndex(i++, loadThumbs);
-//#ifndef NO_AVATARS
-						behChoice.setSelectedIndex(i++, loadAvatars);
-						behChoice.setSelectedIndex(i++, roundAvatars);
-//#endif
-						behChoice.setSelectedIndex(i, chatUpdates);
-						behChoice.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
-						beh.append(behChoice);
-
-						updateTimeoutGauge = new Gauge(L[longpoll ? LUpdatesTimeout : LUpdatesInterval], true, 20, updatesTimeout / 5);
-						updateTimeoutGauge.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
-						beh.append(updateTimeoutGauge);
-
-//#ifndef NO_FILE
-						// downloads
-
-						downloadMethodChoice = new ChoiceGroup(L[LDownloadMethod], Choice.POPUP, new String[] {
-								L[LAlwaysAsk],
-								L[LInApp],
-								L[LWithBrowser]
-						}, null);
-						downloadMethodChoice.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
-						downloadMethodChoice.setSelectedIndex(downloadMethod, true);
-						beh.append(downloadMethodChoice);
-
-						downloadPathField = new TextField(L[LDownloadPath], downloadPath, 500, TextField.ANY);
-						downloadPathField.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
-						beh.append(downloadPathField);
-
-						s = new StringItem(null, "...", Item.BUTTON);
-						s.setDefaultCommand(downloadPathCmd);
-						s.setItemCommandListener(this);
-						s.setLayout(Item.LAYOUT_LEFT | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
-						beh.append(s);
-//#endif
-
-//#ifndef NO_FILE
-						playMethodChoice = new ChoiceGroup(L[LPlaybackMethod], Choice.POPUP, new String[] {
-								L[LStream],
-								L[LCacheToFile]
-						}, null);
-						playMethodChoice.setSelectedIndex(playMethod, true);
-						playMethodChoice.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
-						beh.append(playMethodChoice);
-//#endif
-
-//#ifndef NO_AVATARS
-						avaCacheChoice = new ChoiceGroup(L[LAvatarsCaching], Choice.POPUP, new String[] {
-								L[LDisabled],
-								L[LHoldInRAM],
-								L[LStore],
-								L[LHoldInRAMandStore]
-						}, null);
-						avaCacheChoice.setSelectedIndex(avatarsCache, true);
-						avaCacheChoice.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
-						beh.append(avaCacheChoice);
-//#endif
-					}
-					s = new StringItem(null, L[LBehaviour], Item.BUTTON);
-					s.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
-					s.setItemCommandListener(this);
-					s.setDefaultCommand(settingsBehCmd);
-					f.append(s);
-
-					// Advanced
-					{
-						Form adv = settingsAdvForm = new Form(L[LSettings]);
-						adv.addCommand(backCmd);
-						adv.setCommandListener(this);
-
-
-						advChoice = new ChoiceGroup("", ChoiceGroup.MULTIPLE, new String[] {
-//#ifndef NO_CHAT_CANVAS
-								L[LForceKeyInput],
-//#endif
-								L[LLongpoll],
-								L[LWaitForPageToLoad],
-								L[LUseJSONStream],
-								L[LFormatText],
-								L[LParseLinks],
-								L[LKeepSessionAlive],
-								L[LUseUnicode],
-//#ifndef NO_FILE
-								L[LPartialUpload],
-								"Buffered voice recording" // TODO unlocalized
-//#endif
-						}, null);
-						advChoice.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
-						adv.append(advChoice);
-
-						i = 0;
-//#ifndef NO_CHAT_CANVAS
-						advChoice.setSelectedIndex(i++, forceKeyUI);
-//#endif
-						advChoice.setSelectedIndex(i++, longpoll);
-						advChoice.setSelectedIndex(i++, useLoadingForm);
-						advChoice.setSelectedIndex(i++, jsonStream);
-						advChoice.setSelectedIndex(i++, parseRichtext);
-						advChoice.setSelectedIndex(i++, parseLinks);
-						advChoice.setSelectedIndex(i++, keepAlive);
-						advChoice.setSelectedIndex(i++, utf);
-//#ifndef NO_FILE
-						advChoice.setSelectedIndex(i++, chunkedUpload);
-						advChoice.setSelectedIndex(i, bufferedRecord);
-//#endif
-
-						// images
-
-						imagesChoice = new ChoiceGroup(L[LImages], Choice.MULTIPLE, new String[] {
-								L[LMultiThreadedLoading],
-//#ifndef NO_CHAT_CANVAS
-								L[LLazyLoading],
-//#endif
-						}, null);
-
-						i = 0;
-						imagesChoice.setSelectedIndex(i++, threadedImages);
-//#ifndef NO_CHAT_CANVAS
-						imagesChoice.setSelectedIndex(i, lazyLoading);
-//#endif
-						imagesChoice.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
-						adv.append(imagesChoice);
-
-						// player
-
-						playerCreateMethodChoice = new ChoiceGroup(L[LPlayerCreationMethod], Choice.POPUP, new String[] {
-								L[LAuto],
-								L[LPassURL],
-								L[LPassConnectionStream]
-						}, null);
-						playerCreateMethodChoice.setSelectedIndex(playerCreateMethod, true);
-						playerCreateMethodChoice.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
-						adv.append(playerCreateMethodChoice);
-
-						// cache
-
-//#ifndef NO_AVATARS
-						avaCacheGauge = new Gauge(L[LAvatarsCacheThreshold], true, 20, avatarsCacheThreshold / 5);
-						avaCacheGauge.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
-						adv.append(avaCacheGauge);
-//#endif
-
-						profileCacheGauge = new Gauge(L[LProfilesCacheThreshold], true, 30, peersCacheThreshold / 10);
-						profileCacheGauge.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
-						adv.append(profileCacheGauge);
-
-						s = new StringItem(null, L[LClearCache], Item.BUTTON);
-						s.setDefaultCommand(clearCacheCmd);
-						s.setItemCommandListener(this);
-						s.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
-						adv.append(s);
-					}
-					s = new StringItem(null, L[LAdvanced_Settings], Item.BUTTON);
-					s.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
-					s.setItemCommandListener(this);
-					s.setDefaultCommand(settingsAdvCmd);
-					f.append(s);
-
-
-					// authorization
-
-					s = new StringItem(null, L[LAuthorization]);
-					s.setLayout(Item.LAYOUT_CENTER | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
-					s.setFont(medBoldFont);
-					f.append(new Spacer(8, 8));
-					f.append(s);
-
-					s = new StringItem(null, L[LShowSessionCode], Item.BUTTON);
-					s.setDefaultCommand(exportSessionCmd);
-					s.setItemCommandListener(this);
-					s.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
-					f.append(s);
-
-					s = new StringItem(null, L[LLogout], Item.BUTTON);
-					s.setDefaultCommand(logoutCmd);
-					s.setItemCommandListener(this);
-					s.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
-					f.append(s);
-
-					f.append(new Spacer(8, 8));
-
-					s = new StringItem(null, L[LResetSettings], Item.BUTTON);
-					s.setDefaultCommand(resetCmd);
-					s.setItemCommandListener(this);
-					s.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
-					f.append(s);
+					initSettingsForm();
 				} else {
 					updateTimeoutGauge.setLabel(L[longpoll ? LUpdatesTimeout : LUpdatesInterval]);
 				}
@@ -5911,6 +5492,428 @@ public class MP extends MIDlet
 	// endregion
 
 	// region UI builders
+
+	private void initSettingsForm() {
+		Form f = settingsForm = new Form(L[LSettings]);
+		f.addCommand(backCmd);
+		f.setCommandListener(this);
+		StringItem s;
+		int i;
+
+//#ifndef NO_LANGS
+		langChoice = new ChoiceGroup(L[LLanguage], Choice.POPUP, LANGS[1], null);
+		for (i = 0; i < LANGS[0].length; ++i) {
+			if (lang.equals(LANGS[0][i])) {
+				langChoice.setSelectedIndex(i, true);
+				break;
+			}
+		}
+		langChoice.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
+		f.append(langChoice);
+//#endif
+
+		// UI
+		{
+			Form ui = settingsUiForm = new Form(L[LSettings]);
+			ui.addCommand(backCmd);
+			ui.setCommandListener(this);
+
+//#ifndef NO_CHAT_CANVAS
+			themeChoice = new ChoiceGroup(L[LTheme], Choice.POPUP, THEMES[1], null);
+			for (i = 0; i < THEMES[0].length; ++i) {
+				if (theme.equals(THEMES[0][i])) {
+					themeChoice.setSelectedIndex(i, true);
+					break;
+				}
+			}
+			themeChoice.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
+			ui.append(themeChoice);
+
+//#ifndef NO_FILE
+			wallpaperPathField = new TextField(L[LChatWallpaper], wallpaperPath, 500, TextField.ANY);
+			wallpaperPathField.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
+			ui.append(wallpaperPathField);
+
+			s = new StringItem(null, "...", Item.BUTTON);
+			s.setDefaultCommand(wallpaperPathCmd);
+			s.setItemCommandListener(this);
+			s.setLayout(Item.LAYOUT_LEFT | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
+			ui.append(s);
+//#endif
+//#endif
+
+			uiChoice = new ChoiceGroup("", Choice.MULTIPLE, new String[] {
+//#ifndef NO_CHAT_CANVAS
+					L[LLegacyUI],
+//#endif
+					L[LReversedChat],
+//#ifndef NO_CHAT_CANVAS
+					L[LChatAvatar],
+//#endif
+					L[LShowChatStatus],
+					L[LShowMedia],
+					L[LBuiltinImageViewer],
+					L[LLargeMusicCover],
+//#ifndef NO_CHAT_CANVAS
+//#ifndef NO_EMOJI
+					L[LShowEmoji],
+//#endif
+					L[LFastScrolling],
+//#endif
+					L[L12HourTimeFormat],
+			}, null);
+			i = 0;
+//#ifndef NO_CHAT_CANVAS
+			uiChoice.setSelectedIndex(i++, legacyChatUI);
+//#endif
+			uiChoice.setSelectedIndex(i++, reverseChat);
+//#ifndef NO_CHAT_CANVAS
+			uiChoice.setSelectedIndex(i++, chatAvatar);
+//#endif
+			uiChoice.setSelectedIndex(i++, chatStatus);
+			uiChoice.setSelectedIndex(i++, showMedia);
+			uiChoice.setSelectedIndex(i++, useView);
+			uiChoice.setSelectedIndex(i++, fullPlayerCover);
+//#ifndef NO_CHAT_CANVAS
+//#ifndef NO_EMOJI
+			uiChoice.setSelectedIndex(i++, emoji);
+//#endif
+			uiChoice.setSelectedIndex(i++, fastScrolling);
+//#endif
+			uiChoice.setSelectedIndex(i, time12);
+			uiChoice.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
+			ui.append(uiChoice);
+
+			legacyUiChoice = new ChoiceGroup(L[LLegacyUISettings], Choice.MULTIPLE, new String[] {
+					L[LFocusNewMessages],
+					L[LChatTextField],
+			}, null);
+
+			i = 0;
+			legacyUiChoice.setSelectedIndex(i++, focusNewMessages);
+			legacyUiChoice.setSelectedIndex(i, chatField);
+			ui.append(legacyUiChoice);
+
+			photoSizeGauge = new Gauge(L[LThumbnailsSize], true, 64, Math.min(64, photoSize / 8));
+			photoSizeGauge.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
+			ui.append(photoSizeGauge);
+
+			stickerPreviewSizeGauge = new Gauge(L[LStickerPreviewSize], true, 32, Math.min(32, stickerPreviewSize / 8));
+			stickerPreviewSizeGauge.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
+			ui.append(stickerPreviewSizeGauge);
+
+			chatsGauge = new Gauge(L[LChatsCount], true, 50, chatsLimit);
+			chatsGauge.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
+			ui.append(chatsGauge);
+
+			msgsGauge = new Gauge(L[LMessagesCount], true, 50, messagesLimit);
+			msgsGauge.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
+			ui.append(msgsGauge);
+
+			chatsFontSizeCoice = new ChoiceGroup(L[LChatsListFontSize], Choice.POPUP, new String[] {
+					L[LDefault],
+					L[LSmall],
+					L[LMedium]
+			}, null);
+			chatsFontSizeCoice.setSelectedIndex(chatsListFontSize, true);
+			ui.append(chatsFontSizeCoice);
+
+//#ifndef NO_CHAT_CANVAS
+			textMethodChoice = new ChoiceGroup(L[LKeyboard], Choice.POPUP, new String[] {
+					L[LAuto],
+					"Nokia UI",
+					"j2mekeyboard",
+					L[LFullscreenTextBox]
+			}, null);
+			textMethodChoice.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
+			textMethodChoice.setSelectedIndex(textMethod, true);
+			ui.append(textMethodChoice);
+
+			s = new StringItem(null, L[Lj2mekeyboardSettings]);
+			s.setLayout(Item.LAYOUT_LEFT | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
+			s.setFont(smallBoldFont);
+			ui.append(s);
+
+			s = new StringItem(null, L[LInputLanguages], Item.BUTTON);
+			s.setDefaultCommand(keyboardLanguagesCmd);
+			s.setItemCommandListener(this);
+			s.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
+			ui.append(s);
+//#endif
+		}
+		s = new StringItem(null, L[LUI], Item.BUTTON);
+		s.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
+		s.setItemCommandListener(this);
+		s.setDefaultCommand(settingsUiCmd);
+		f.append(s);
+
+//#ifndef NO_NOTIFY
+		// Notifications
+		{
+			Form notif = settingsNotifForm = new Form(L[LSettings]);
+			notif.addCommand(backCmd);
+			notif.setCommandListener(this);
+
+			notifyChoice = new ChoiceGroup("", ChoiceGroup.MULTIPLE, new String[] {
+					L[LEnableNotifications],
+					L[LEnableSound],
+					L[LEnableVibration],
+			}, null);
+			notifyChoice.setSelectedIndex(0, notifications);
+			notifyChoice.setSelectedIndex(1, notifySound);
+			notifyChoice.setSelectedIndex(2, notifyVibrate);
+			notifyChoice.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
+			notif.append(notifyChoice);
+
+			notifyMethodChoice = new ChoiceGroup(L[LNotificationMethod], ChoiceGroup.POPUP, new String[] {
+					L[LOff],
+					L[LAlertWindow],
+//#ifndef NO_NOKIAUI
+					"Nokia UI",
+					"Pigler API"
+//#endif
+			}, null);
+			notifyMethodChoice.setSelectedIndex(Math.min(notifyMethod, notifyMethodChoice.size() - 1), true);
+			notifyMethodChoice.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
+			notif.append(notifyMethodChoice);
+
+			notificationVolumeGauge = new Gauge(L[LVolume], true, 100, notificationVolume);
+			notificationVolumeGauge.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
+			notif.append(notificationVolumeGauge);
+
+			pushIntervalGauge = new Gauge(L[LPushInterval], true, 120, (int) (pushInterval / 1000));
+			pushIntervalGauge.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
+			notif.append(pushIntervalGauge);
+
+			pushBgIntervalGauge = new Gauge(L[LPushBackgroundInterval], true, 120, (int) (pushBgInterval / 1000));
+			pushBgIntervalGauge.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
+			notif.append(pushBgIntervalGauge);
+		}
+		s = new StringItem(null, L[LNotifications], Item.BUTTON);
+		s.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
+		s.setItemCommandListener(this);
+		s.setDefaultCommand(settingsNotifCmd);
+		f.append(s);
+//#endif
+
+		// Behavior
+		{
+			Form beh = settingsBehForm = new Form(L[LSettings]);
+			beh.addCommand(backCmd);
+			beh.setCommandListener(this);
+
+			if (blackberry) {
+				networkChoice = new ChoiceGroup(L[LNetworkAccess], Choice.POPUP, new String[] {
+						L[LMobileData],
+						L[LWiFi]
+				}, null);
+				networkChoice.setSelectedIndex(blackberryNetwork == -1 ? 0 : blackberryNetwork, true);
+				networkChoice.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
+				beh.append(networkChoice);
+			}
+
+			behChoice = new ChoiceGroup("", Choice.MULTIPLE, new String[] {
+//#ifndef NO_ZIP
+					L[LUseCompression],
+//#endif
+					L[LLoadMediaThumbnails],
+//#ifndef NO_AVATARS
+					L[LLoadAvatars],
+					L[LRoundAvatars],
+//#endif
+					L[LChatAutoUpdate],
+			}, null);
+			i = 0;
+//#ifndef NO_ZIP
+			behChoice.setSelectedIndex(i++, compress);
+//#endif
+			behChoice.setSelectedIndex(i++, loadThumbs);
+//#ifndef NO_AVATARS
+			behChoice.setSelectedIndex(i++, loadAvatars);
+			behChoice.setSelectedIndex(i++, roundAvatars);
+//#endif
+			behChoice.setSelectedIndex(i, chatUpdates);
+			behChoice.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
+			beh.append(behChoice);
+
+			updateTimeoutGauge = new Gauge(L[longpoll ? LUpdatesTimeout : LUpdatesInterval], true, 20, updatesTimeout / 5);
+			updateTimeoutGauge.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
+			beh.append(updateTimeoutGauge);
+
+//#ifndef NO_FILE
+			// downloads
+
+			downloadMethodChoice = new ChoiceGroup(L[LDownloadMethod], Choice.POPUP, new String[] {
+					L[LAlwaysAsk],
+					L[LInApp],
+					L[LWithBrowser]
+			}, null);
+			downloadMethodChoice.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
+			downloadMethodChoice.setSelectedIndex(downloadMethod, true);
+			beh.append(downloadMethodChoice);
+
+			downloadPathField = new TextField(L[LDownloadPath], downloadPath, 500, TextField.ANY);
+			downloadPathField.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
+			beh.append(downloadPathField);
+
+			s = new StringItem(null, "...", Item.BUTTON);
+			s.setDefaultCommand(downloadPathCmd);
+			s.setItemCommandListener(this);
+			s.setLayout(Item.LAYOUT_LEFT | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
+			beh.append(s);
+//#endif
+
+//#ifndef NO_FILE
+			playMethodChoice = new ChoiceGroup(L[LPlaybackMethod], Choice.POPUP, new String[] {
+					L[LStream],
+					L[LCacheToFile]
+			}, null);
+			playMethodChoice.setSelectedIndex(playMethod, true);
+			playMethodChoice.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
+			beh.append(playMethodChoice);
+//#endif
+
+//#ifndef NO_AVATARS
+			avaCacheChoice = new ChoiceGroup(L[LAvatarsCaching], Choice.POPUP, new String[] {
+					L[LDisabled],
+					L[LHoldInRAM],
+					L[LStore],
+					L[LHoldInRAMandStore]
+			}, null);
+			avaCacheChoice.setSelectedIndex(avatarsCache, true);
+			avaCacheChoice.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
+			beh.append(avaCacheChoice);
+//#endif
+		}
+		s = new StringItem(null, L[LBehaviour], Item.BUTTON);
+		s.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
+		s.setItemCommandListener(this);
+		s.setDefaultCommand(settingsBehCmd);
+		f.append(s);
+
+		// Advanced
+		{
+			Form adv = settingsAdvForm = new Form(L[LSettings]);
+			adv.addCommand(backCmd);
+			adv.setCommandListener(this);
+
+
+			advChoice = new ChoiceGroup("", ChoiceGroup.MULTIPLE, new String[] {
+//#ifndef NO_CHAT_CANVAS
+					L[LForceKeyInput],
+//#endif
+					L[LLongpoll],
+					L[LWaitForPageToLoad],
+					L[LUseJSONStream],
+					L[LFormatText],
+					L[LParseLinks],
+					L[LKeepSessionAlive],
+					L[LUseUnicode],
+//#ifndef NO_FILE
+					L[LPartialUpload],
+					"Buffered voice recording" // TODO unlocalized
+//#endif
+			}, null);
+			advChoice.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
+			adv.append(advChoice);
+
+			i = 0;
+//#ifndef NO_CHAT_CANVAS
+			advChoice.setSelectedIndex(i++, forceKeyUI);
+//#endif
+			advChoice.setSelectedIndex(i++, longpoll);
+			advChoice.setSelectedIndex(i++, useLoadingForm);
+			advChoice.setSelectedIndex(i++, jsonStream);
+			advChoice.setSelectedIndex(i++, parseRichtext);
+			advChoice.setSelectedIndex(i++, parseLinks);
+			advChoice.setSelectedIndex(i++, keepAlive);
+			advChoice.setSelectedIndex(i++, utf);
+//#ifndef NO_FILE
+			advChoice.setSelectedIndex(i++, chunkedUpload);
+			advChoice.setSelectedIndex(i, bufferedRecord);
+//#endif
+
+			// images
+
+			imagesChoice = new ChoiceGroup(L[LImages], Choice.MULTIPLE, new String[] {
+					L[LMultiThreadedLoading],
+//#ifndef NO_CHAT_CANVAS
+					L[LLazyLoading],
+//#endif
+			}, null);
+
+			i = 0;
+			imagesChoice.setSelectedIndex(i++, threadedImages);
+//#ifndef NO_CHAT_CANVAS
+			imagesChoice.setSelectedIndex(i, lazyLoading);
+//#endif
+			imagesChoice.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
+			adv.append(imagesChoice);
+
+			// player
+
+			playerCreateMethodChoice = new ChoiceGroup(L[LPlayerCreationMethod], Choice.POPUP, new String[] {
+					L[LAuto],
+					L[LPassURL],
+					L[LPassConnectionStream]
+			}, null);
+			playerCreateMethodChoice.setSelectedIndex(playerCreateMethod, true);
+			playerCreateMethodChoice.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
+			adv.append(playerCreateMethodChoice);
+
+			// cache
+
+//#ifndef NO_AVATARS
+			avaCacheGauge = new Gauge(L[LAvatarsCacheThreshold], true, 20, avatarsCacheThreshold / 5);
+			avaCacheGauge.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
+			adv.append(avaCacheGauge);
+//#endif
+
+			profileCacheGauge = new Gauge(L[LProfilesCacheThreshold], true, 30, peersCacheThreshold / 10);
+			profileCacheGauge.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
+			adv.append(profileCacheGauge);
+
+			s = new StringItem(null, L[LClearCache], Item.BUTTON);
+			s.setDefaultCommand(clearCacheCmd);
+			s.setItemCommandListener(this);
+			s.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
+			adv.append(s);
+		}
+		s = new StringItem(null, L[LAdvanced_Settings], Item.BUTTON);
+		s.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
+		s.setItemCommandListener(this);
+		s.setDefaultCommand(settingsAdvCmd);
+		f.append(s);
+
+
+		// authorization
+
+		s = new StringItem(null, L[LAuthorization]);
+		s.setLayout(Item.LAYOUT_CENTER | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
+		s.setFont(medBoldFont);
+		f.append(new Spacer(8, 8));
+		f.append(s);
+
+		s = new StringItem(null, L[LShowSessionCode], Item.BUTTON);
+		s.setDefaultCommand(exportSessionCmd);
+		s.setItemCommandListener(this);
+		s.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
+		f.append(s);
+
+		s = new StringItem(null, L[LLogout], Item.BUTTON);
+		s.setDefaultCommand(logoutCmd);
+		s.setItemCommandListener(this);
+		s.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
+		f.append(s);
+
+		f.append(new Spacer(8, 8));
+
+		s = new StringItem(null, L[LResetSettings], Item.BUTTON);
+		s.setDefaultCommand(resetCmd);
+		s.setItemCommandListener(this);
+		s.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
+		f.append(s);
+	}
 
 	static Displayable mainChatsList() {
 		Displayable l;
