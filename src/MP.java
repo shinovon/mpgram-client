@@ -113,6 +113,7 @@ public class MP extends MIDlet
 			"weblight",
 			"edge",
 			"light2",
+			"light3",
 		},
 		{
 			"Tint",
@@ -120,6 +121,7 @@ public class MP extends MIDlet
 			"Light",
 			"Edges",
 			"Desktop Light",
+			"Light X",
 		}
 	};
 //#endif
