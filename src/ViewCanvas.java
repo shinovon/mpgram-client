@@ -49,8 +49,6 @@ public class ViewCanvas extends Canvas implements Runnable, LangConstants {
 		id = text;
 		qr = true;
 		setFullScreenMode(true);
-		MP.display(this);
-		run();
 	}
 
 	public final void run() {

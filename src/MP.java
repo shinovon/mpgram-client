@@ -6268,7 +6268,9 @@ public class MP extends MIDlet
 				((ViewCanvas) current).run();
 				return;
 			}
-			new ViewCanvas(text);
+			ViewCanvas c = new ViewCanvas(text);
+			MP.display(c);
+			c.run();
 			return;
 		}
 		Alert a = new Alert(L[Lmpgram]);
