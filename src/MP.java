@@ -455,7 +455,9 @@ public class MP extends MIDlet
 	private static ChoiceGroup langChoice;
 //#endif
 	private static ChoiceGroup chatsFontSizeCoice;
+//#ifdef NO_NOKIAUI
 	private static ChoiceGroup networkChoice;
+//#endif
 //#ifndef NO_FILE
 	private static ChoiceGroup playMethodChoice;
 //#endif
