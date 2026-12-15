@@ -6308,7 +6308,7 @@ public class MP extends MIDlet
 				msg = msg.trim();
 				if (symbian || symbianJrt) {
 					if (msg.endsWith("-1")) {
-						res = "No connection found. Check network availability.";
+						res = "No connection found. Check network availability. If this error persists, find MPGram in Application manager, open Settings and set Default access point.";
 					} else if (msg.endsWith("-5")) {
 						res = "Failed to load some system component. Check installed patches or reboot.";
 					} else if (msg.endsWith("-33")) {
