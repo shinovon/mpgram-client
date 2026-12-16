@@ -258,7 +258,7 @@
 	"ParseLinks": "Відображати посилання",
 	"ChatAutoUpdate": "Авто-оновлення чата",
 	"UpdatesTimeout": "Таймаут оновлення",
-	"KeepSessionAlive": "Keep session alive", // Untranslated
+	"KeepSessionAlive": "Send keep-alive", // Untranslated
 	"UseUnicode": "Use Unicode", // Untranslated
 	"UseCompression": "Use compression", // Untranslated
 	"NetworkAccess": "Network access", // Untranslated

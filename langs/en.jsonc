@@ -258,7 +258,7 @@
 	"ParseLinks": "Parse links",
 	"ChatAutoUpdate": "Chat auto-update",
 	"UpdatesTimeout": "Updates timeout",
-	"KeepSessionAlive": "Keep session alive",
+	"KeepSessionAlive": "Send keep-alive",
 	"UseUnicode": "Use Unicode",
 	"UseCompression": "Use compression",
 	"NetworkAccess": "Network access",

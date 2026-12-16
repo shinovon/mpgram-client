@@ -258,7 +258,7 @@
 	"ParseLinks": "Bağlantıları təhlil edin",
 	"ChatAutoUpdate": "Söhbətin avtomatik yenilənməsi",
 	"UpdatesTimeout": "Yeniləmə vaxtı aşımı",
-	"KeepSessionAlive": "Keep session alive", // Untranslated
+	"KeepSessionAlive": "Send keep-alive", // Untranslated
 	"UseUnicode": "Use Unicode", // Untranslated
 	"UseCompression": "Use compression", // Untranslated
 	"NetworkAccess": "Network access", // Untranslated

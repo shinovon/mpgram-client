@@ -258,7 +258,7 @@
 	"ParseLinks": "Отобр. ссылки",
 	"ChatAutoUpdate": "Автообнов. чата",
 	"UpdatesTimeout": "Таймаут обновлений",
-	"KeepSessionAlive": "Держать сессию активной",
+	"KeepSessionAlive": "Слать keep-alive",
 	"UseUnicode": "Исп. Unicode",
 	"UseCompression": "Исп. сжатие",
 	"NetworkAccess": "Сеть",
