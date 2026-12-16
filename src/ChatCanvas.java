@@ -108,6 +108,8 @@ public class ChatCanvas extends MPCanvas implements MPChat, Runnable {
 	boolean editorShown;
 	boolean funcWasFocused;
 	boolean keyboardTextUpdated;
+	boolean sendUncompressed;
+	boolean sendSpoiler;
 
 	UIMessage[] forwardMsgsOnLoad;
 	String forwardPeerOnLoad, forwardMsgOnLoad;
@@ -1068,7 +1070,11 @@ public class ChatCanvas extends MPCanvas implements MPChat, Runnable {
 							file = null;
 							focusInput(false);
 						} else {
-							// TODO file options
+							// file options
+							showMenu(null, new int[] {
+									-LSendUncompressed - (sendUncompressed ? 10000 : 0),
+									-LHideWithSpoiler - (sendSpoiler ? 10000 : 0),
+							});
 						}
 					} else if (cancel) {
 						if (editMsgId != 0 || forwardMsgs != null || forwardMsg != null) {
@@ -1140,7 +1146,19 @@ public class ChatCanvas extends MPCanvas implements MPChat, Runnable {
 	protected boolean handleLeftSoft() {
 		if (inputFocused) {
 			showMenu(null,
-					(textInputNotEmpty(true)) || file != null || forwardMsgs != null || forwardMsg != null ?
+//#ifndef NO_FILE
+					file != null ?
+							new int[] {
+									LSend,
+									LFullscreenTextBox,
+									LClear,
+									LAttachFile,
+									-LSendUncompressed - (sendUncompressed ? 10000 : 0),
+									-LHideWithSpoiler - (sendSpoiler ? 10000 : 0),
+									LCancel
+							} :
+//#endif
+					(textInputNotEmpty(true)) || forwardMsgs != null || forwardMsg != null ?
 							new int[] {
 									LSend,
 									LFullscreenTextBox,
@@ -1298,7 +1316,7 @@ public class ChatCanvas extends MPCanvas implements MPChat, Runnable {
 		MP.display(t);
 	}
 
-	protected void menuAction(int i) {
+	protected void menuAction(int i, boolean selected) {
 		switch (i) {
 		case LRefresh:
 			MP.midlet.commandAction(MP.latestCmd, this);
@@ -1374,6 +1392,14 @@ public class ChatCanvas extends MPCanvas implements MPChat, Runnable {
 //#ifndef NO_FILE
 		case LAttachFile: {
 			MP.openFilePicker(MP.lastUploadPath, 3);
+			break;
+		}
+		case LSendUncompressed: {
+			sendUncompressed = selected;
+			break;
+		}
+		case LHideWithSpoiler: {
+			sendSpoiler = selected;
 			break;
 		}
 //#endif
@@ -1483,6 +1509,8 @@ public class ChatCanvas extends MPCanvas implements MPChat, Runnable {
 
 	public void setFile(String s) {
 		file = s;
+		sendUncompressed = false;
+		sendSpoiler = false;
 		fileRender = null;
 		focusInput(false);
 	}

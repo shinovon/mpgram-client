@@ -619,8 +619,15 @@ abstract class MPCanvas extends Canvas implements LangConstants {
 				int[] menu = this.menu;
 				g.setFont(MP.medPlainFont);
 				int menuItemHeight = this.menuItemHeight;
+				int sh = menuItemHeight >> 1;
+				int sy = menuItemHeight >> 2;
+
 				for (int i = 0; i < menu.length; i++) {
-					if (menu[i] == Integer.MIN_VALUE) break;
+					int option = menu[i];
+					if (option == Integer.MIN_VALUE) break;
+					boolean toggle = option < 0;
+					boolean selected = false;
+
 					if (i == menuCurrent && (!touch || menuCurrent != -1)) {
 						g.setColor(colors[COLOR_CHAT_MENU_HIGHLIGHT_BG]);
 						g.fillRect(0, my, w, menuItemHeight);
@@ -628,8 +635,23 @@ abstract class MPCanvas extends Canvas implements LangConstants {
 						g.setColor(colors[COLOR_CHAT_MENU_SEPARATOR]);
 						g.drawLine(20, my + menuItemHeight, w - 20, my + menuItemHeight);
 					}
+
+					int x = 8;
+					if (toggle) {
+						option = -option;
+						selected = option >= 10000;
+
+						g.setColor(colors[COLOR_CHAT_MENU_FG]);
+						g.drawRect(8, my + sy, sh - 1, sh - 1);
+						if (selected) {
+							option -= 10000;
+							g.fillRect(10, my + sy + 2, sh - 2, sh - 2);
+						}
+						x += 4 + sh;
+					}
+
 					g.setColor(colors[COLOR_CHAT_MENU_FG]);
-					g.drawString(MP.L[menu[i]], 8, my + ((menuItemHeight - MP.medPlainFontHeight) >> 1), 0);
+					g.drawString(MP.L[option], x, my + ((menuItemHeight - MP.medPlainFontHeight) >> 1), 0);
 					my += menuItemHeight;
 				}
 			}
@@ -1237,8 +1259,10 @@ abstract class MPCanvas extends Canvas implements LangConstants {
 		menuFocused = true;
 		skipRender = false;
 		updateEditor = true;
+		boolean toggle = false;
 		int len = menu.length;
 		for (int i = 0; i < len; i++) {
+			if (menu[i] < 0) toggle = true;
 			if (menu[i] == Integer.MIN_VALUE) {
 				len = i;
 				break;
@@ -1247,7 +1271,7 @@ abstract class MPCanvas extends Canvas implements LangConstants {
 		menuCount = len;
 		menuItemHeight = MP.medPlainFontHeight + (touch ? 16 : 8);
 		int h = menuItemHeight * len;
-		if (touch && h >= height - 20) {
+		if (touch && (toggle || h >= height - 20)) {
 			this.menu = new int[len + 1];
 			System.arraycopy(menu, 0, this.menu, 0, len);
 			this.menu[len] = LBack;
@@ -1301,12 +1325,29 @@ abstract class MPCanvas extends Canvas implements LangConstants {
 
 	private void doMenuAction(int i) {
 		if (i >= 0 && i < menu.length) {
-			if (menu[i] == LBack) {
+			int option = menu[i];
+			boolean toggle = option < 0;
+			boolean toggled = false;
+			if (toggle) {
+				option = -option;
+				toggled = option >= 10000;
+				if (toggled) option -= 10000;
+				menu[i] = -option - (toggled ? 0 : 10000);
+
+				if (menuItem == null) {
+					menuAction(option, !toggled);
+				} else {
+					menuItem.menuAction(option, !toggled);
+				}
+				return;
+			}
+
+			if (option == LBack) {
 				// just close
 			} else if (menuItem == null) {
-				menuAction(menu[i]);
+				menuAction(option, true);
 			} else {
-				menuItem.menuAction(menu[i]);
+				menuItem.menuAction(option, true);
 			}
 		}
 		closeMenu();
@@ -1458,7 +1499,7 @@ abstract class MPCanvas extends Canvas implements LangConstants {
 
 	}
 
-	protected void menuAction(int i) {
+	protected void menuAction(int i, boolean selected) {
 
 	}
 

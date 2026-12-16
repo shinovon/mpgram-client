@@ -163,7 +163,7 @@ public class ChatsCanvas extends MPCanvas {
 
 	void markAsRead() {
 		if (focusedItem instanceof UIDialog) {
-			focusedItem.menuAction(LMarkAsRead);
+			focusedItem.menuAction(LMarkAsRead, true);
 		}
 	}
 

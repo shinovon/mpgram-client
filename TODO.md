@@ -98,6 +98,7 @@ Post-release todo:
 - [x] user friendly error messages
 - [x] chat list options
 - [x] mark chat as read option
+- [x] file sending options in chat canvas
 - [ ] built-in camera
 - [ ] file picker preview
 - [ ] count rms cache entries

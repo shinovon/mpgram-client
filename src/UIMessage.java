@@ -829,7 +829,7 @@ public class UIMessage extends UIItem implements LangConstants, Constants {
 								g.fillRect(px + 10, y, 17, 17);
 							} else {
 								g.setColor(ChatCanvas.colors[out ? COLOR_MESSAGE_OUT_POLL_CHECKBOX :COLOR_MESSAGE_POLL_CHECKBOX]);
-								g.drawRect(px + 10, y, 17, 17);
+								g.drawRect(px + 10, y, 16, 16);
 							}
 						}
 						g.setColor(ChatCanvas.colors[COLOR_MESSAGE_FG]);
@@ -1603,7 +1603,7 @@ public class UIMessage extends UIItem implements LangConstants, Constants {
 			}
 		}
 		if (dir == Canvas.LEFT && ((ChatCanvas) container).canWrite) {
-			menuAction(LReply);
+			menuAction(LReply, true);
 			return Integer.MAX_VALUE;
 		}
 		return Integer.MIN_VALUE;
@@ -1667,11 +1667,11 @@ public class UIMessage extends UIItem implements LangConstants, Constants {
 			return true;
 		case FOCUS_MEDIA:
 			if (mediaPlayable || voice) {
-				menuAction(LPlay_Item);
+				menuAction(LPlay_Item, true);
 			} else if (photo) {
-				menuAction(LViewImage);
+				menuAction(LViewImage, true);
 			} else if (mediaDownload) {
-				menuAction(LDownload);
+				menuAction(LDownload, true);
 			} else if (mediaUrl != null) {
 				MP.openUrl(mediaUrl, true);
 			} else if (poll) {
@@ -1735,7 +1735,7 @@ public class UIMessage extends UIItem implements LangConstants, Constants {
 		return false;
 	}
 
-	void menuAction(int option) {
+	void menuAction(int option, boolean selected) {
 		String idStr = Integer.toString(this.id);
 		switch (option) {
 		case LReply:
@@ -1962,7 +1962,7 @@ public class UIMessage extends UIItem implements LangConstants, Constants {
 			}
 		}
 		if (!longTap && (((ChatCanvas) container).query != null || ((ChatCanvas) container).mediaFilter != null)) {
-			menuAction(LGoTo);
+			menuAction(LGoTo, true);
 			return true;
 		}
 		if (longTap) {

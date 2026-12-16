@@ -233,7 +233,7 @@ public class UIDialog extends UIItem implements LangConstants {
 		return action();
 	}
 
-	void menuAction(int option) {
+	void menuAction(int option, boolean selected) {
 		if (option == LMarkAsRead && unread != null) {
 			((MPCanvas) container).removeCommand(MP.markAsReadCmd);
 			unread = null;

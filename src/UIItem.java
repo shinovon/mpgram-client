@@ -91,7 +91,7 @@ public class UIItem {
 		return null;
 	}
 	
-	void menuAction(int option) {}
+	void menuAction(int option, boolean selected) {}
 	
 	/* protected */ void requestLayout() {
 		layoutRequest = true;
