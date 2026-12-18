@@ -642,7 +642,7 @@ abstract class MPCanvas extends Canvas implements LangConstants {
 						selected = option >= 10000;
 
 						g.setColor(colors[COLOR_CHAT_MENU_FG]);
-						g.drawRect(8, my + sy, sh - 1, sh - 1);
+						g.drawRect(8, my + sy, sh, sh);
 						if (selected) {
 							option -= 10000;
 							g.fillRect(10, my + sy + 2, sh - 2, sh - 2);

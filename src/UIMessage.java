@@ -829,7 +829,7 @@ public class UIMessage extends UIItem implements LangConstants, Constants {
 								g.fillRect(px + 10, y, 17, 17);
 							} else {
 								g.setColor(ChatCanvas.colors[out ? COLOR_MESSAGE_OUT_POLL_CHECKBOX :COLOR_MESSAGE_POLL_CHECKBOX]);
-								g.drawRect(px + 10, y, 16, 16);
+								g.drawRect(px + 10, y, 17, 17);
 							}
 						}
 						g.setColor(ChatCanvas.colors[COLOR_MESSAGE_FG]);
