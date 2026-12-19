@@ -930,7 +930,7 @@ public class UIMessage extends UIItem implements LangConstants, Constants {
 
 			if (focus && subFocusCurrent != -1 && subFocus[subFocusCurrent] == FOCUS_COMMENT) {
 				g.setColor(ChatCanvas.colors[COLOR_MESSAGE_ATTACHMENT_FOCUS_BG]);
-				g.fillRect(rx, y, rw, PADDING_HEIGHT + MP.smallBoldFontHeight);
+				g.fillRect(rx, y, rw, PADDING_HEIGHT + MP.smallBoldFontHeight + 1);
 			}
 
 			g.setColor(ChatCanvas.colors[COLOR_MESSAGE_COMMENT_BORDER]);
