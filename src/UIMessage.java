@@ -934,7 +934,7 @@ public class UIMessage extends UIItem implements LangConstants, Constants {
 			}
 
 			g.setColor(ChatCanvas.colors[COLOR_MESSAGE_COMMENT_BORDER]);
-			g.drawLine(rx, y, rx + rw, y++);
+			g.drawLine(rx, y, rx + rw - 1, y++);
 
 			g.setFont(MP.smallBoldFont);
 			g.setColor(ChatCanvas.colors[COLOR_MESSAGE_LINK]);
