@@ -111,3 +111,4 @@ Post-release todo:
 - [ ] integration with mahomaps
 - [ ] switch ids from string to long
 - [ ] message reacts
+- [ ] grouped messages in chat canvas
