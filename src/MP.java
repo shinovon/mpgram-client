@@ -667,10 +667,10 @@ public class MP extends MIDlet
 				}
 			}
 //#ifndef NO_CHAT_CANVAS
-			if (l.indexOf("maui") != -1 || l.indexOf("fastbcc") != -1
-					|| l.indexOf("itel") != -1 || p.indexOf("S7350") != -1
+			if (l.indexOf("maui") != -1 || l.indexOf("fastbcc") != -1 || l.indexOf("itel") != -1
+					|| p.indexOf("S7350") != -1 || p.indexOf("S7220") != -1
 					|| "nokia".equals(p)) {
-				// low end chinese phones and/or impl returns incorrect value in hasPointerEvents
+				// chinese feature phones and some gnuses return incorrect value in hasPointerEvents
 				forceKeyUI = true;
 				fastScrolling = true;
 			}
