@@ -84,7 +84,7 @@ public interface Constants {
 	String SYMEXT = "cc.nnproject.symbianext.";
 	String IPC_ID = "mpgram";
 
-	String API_VERSION = "12";
+	String API_VERSION = "13";
 	
 	String T_ME = "t.me/";
 	String HTTPS_T_ME = "https://t.me/";
