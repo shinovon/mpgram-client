@@ -45,7 +45,8 @@ Does not work on most of Samsung phones.
 - JSR-135 (Audio recording)
 - Nokia UI (Clipboard, Keyboard, Notifications)
 - [Pigler API](https://nproject.cc/pna) (Symbian Belle Notifications)
-- [Java patches for Symbian](https://nnproject.cc/hmidp/)
+- [Java patches for Symbian 8.1-9.4](https://nnproject.cc/hmidp/) (Apps integration)
+- [SendUI plugin for Symbian 9.2+](https://nnproject.cc/dl/MPGramMTM.sis) (Sharing in system apps)
 
 ### Platform-specific versions
 
