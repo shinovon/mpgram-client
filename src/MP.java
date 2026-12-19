@@ -252,6 +252,7 @@ public class MP extends MIDlet
 	static boolean emojiBundled;
 	static int maxLoadedEmojis = 200;
 //#endif
+	static boolean noTopics;
 
 	private static boolean needWriteConfig;
 
@@ -908,6 +909,7 @@ public class MP extends MIDlet
 			playerCreateMethod = j.getInt("playerCreateMethod", playerCreateMethod);
 			time12 = j.getBoolean("time12", time12);
 			stickerPreviewSize = j.getInt("stickerPreviewSize", stickerPreviewSize);
+			noTopics = j.getBoolean("noTopics", noTopics);
 
 			int version = j.getInt("v", 0);
 			if (version < 1) {
@@ -3802,8 +3804,9 @@ public class MP extends MIDlet
 						utf = advChoice.isSelected(i++);
 //#ifndef NO_FILE
 						chunkedUpload = advChoice.isSelected(i++);
-						bufferedRecord = advChoice.isSelected(i);
+						bufferedRecord = advChoice.isSelected(i++);
 //#endif
+						noTopics = advChoice.isSelected(i);
 
 						i = 0;
 						threadedImages = imagesChoice.isSelected(i++);
@@ -5843,8 +5846,9 @@ public class MP extends MIDlet
 					L[LUseUnicode],
 //#ifndef NO_FILE
 					L[LPartialUpload],
-					"Buffered voice recording" // TODO unlocalized
+					"Buffered voice recording", // TODO unlocalized
 //#endif
+					"Disable topics", // TODO unlocalized
 			}, null);
 			advChoice.setLayout(Item.LAYOUT_EXPAND | Item.LAYOUT_NEWLINE_BEFORE | Item.LAYOUT_NEWLINE_AFTER);
 			adv.append(advChoice);
@@ -5862,8 +5866,9 @@ public class MP extends MIDlet
 			advChoice.setSelectedIndex(i++, utf);
 //#ifndef NO_FILE
 			advChoice.setSelectedIndex(i++, chunkedUpload);
-			advChoice.setSelectedIndex(i, bufferedRecord);
+			advChoice.setSelectedIndex(i++, bufferedRecord);
 //#endif
+			advChoice.setSelectedIndex(i, noTopics);
 
 			// images
 

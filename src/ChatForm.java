@@ -203,7 +203,7 @@ public class ChatForm extends MPForm implements MPChat, Runnable {
 						canPin = adminRights.getBoolean("pin_messages", false);
 					}
 					
-					if (forum && topMsgId == 0) {
+					if (forum && topMsgId == 0 && !MP.noTopics) {
 						ChatTopicsList list = new ChatTopicsList(this, title);
 						
 						JSONArray topics = ((JSONObject) MP.api("getForumTopics&peer=".concat(id))).getArray("res");
