@@ -568,6 +568,11 @@ public class MP extends MIDlet
 				writeConfig();
 			} catch (Throwable ignored) {}
 		}
+		if (user != null) {
+			try {
+				api("stop");
+			} catch (Throwable ignored) {}
+		}
 		notifyDestroyed();
 	}
 
