@@ -167,6 +167,8 @@ public class MP extends MIDlet
 	static boolean useLoadingForm;
 //#ifndef NO_AVATARS
 	static int avatarSize;
+	static int lcduiAvatarSize;
+	static int canvasAvatarSize;
 	static boolean loadAvatars = true;
 //#endif
 	static int photoSize = 120;
@@ -766,9 +768,10 @@ public class MP extends MIDlet
 		threadedImages = symbianJrt;
 
 //#ifndef NO_AVATARS
-		avatarSize = Math.min(display.getBestImageHeight(Display.LIST_ELEMENT), display.getBestImageWidth(Display.LIST_ELEMENT));
-		if (avatarSize < 8) avatarSize = 16;
-		else if (avatarSize > 120) avatarSize = 120;
+		lcduiAvatarSize = Math.min(display.getBestImageHeight(Display.LIST_ELEMENT), display.getBestImageWidth(Display.LIST_ELEMENT));
+		if (lcduiAvatarSize < 8) lcduiAvatarSize = 16;
+		else if (lcduiAvatarSize > 120) lcduiAvatarSize = 120;
+		avatarSize = lcduiAvatarSize;
 //#endif
 
 		photoSize = Math.min(f.getWidth(), f.getHeight()) / 3;
@@ -1105,10 +1108,9 @@ public class MP extends MIDlet
 		// load resources
 //#ifndef NO_AVATARS
 //#ifndef NO_CHAT_CANVAS
-		if (!legacyChatUI) {
-			avatarSize = getFontHeight(MP.chatsListFontSize < 2 ? MP.smallPlainFont : MP.medPlainFont)
-					* (compactChats ? 1 : 2);
-		}
+		canvasAvatarSize = getFontHeight(MP.chatsListFontSize < 2 ? MP.smallPlainFont : MP.medPlainFont)
+				* (compactChats ? 1 : 2);
+		if (!legacyChatUI) avatarSize = canvasAvatarSize;
 //#endif
 		if (loadAvatars) {
 			try {
@@ -3687,6 +3689,7 @@ public class MP extends MIDlet
 						boolean newLegacyUI = uiChoice.isSelected(i++);
 						if (newLegacyUI != legacyChatUI) {
 							legacyChatUI = newLegacyUI;
+							avatarSize = legacyChatUI ? lcduiAvatarSize : canvasAvatarSize;
 							if (chatsList != null && selfId != null) {
 								midlet.start(RUN_LOAD_FORM, mainDisplayable = mainChatsList());
 							}

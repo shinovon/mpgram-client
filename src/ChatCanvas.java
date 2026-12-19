@@ -139,7 +139,7 @@ public class ChatCanvas extends MPCanvas implements MPChat, Runnable {
 			top = MP.smallBoldFontHeight + 4 + (MP.chatStatus && mediaFilter == null ? MP.smallPlainFontHeight + 4 : 0);
 		}
 		if (MP.chatAvatar) {
-			top = Math.max(8 + MP.avatarSize, top);
+			top = Math.max(8 + MP.canvasAvatarSize, top);
 		}
 	}
 
@@ -249,7 +249,7 @@ public class ChatCanvas extends MPCanvas implements MPChat, Runnable {
 			} catch (Exception ignored) {}
 			if (MP.chatAvatar && photo == null && !photoQueued) {
 				MP.queueImage(id, this);
-				photoHeight = MP.avatarSize;
+				photoHeight = MP.canvasAvatarSize;
 				photoQueued = true;
 			}
 		}
@@ -491,7 +491,7 @@ public class ChatCanvas extends MPCanvas implements MPChat, Runnable {
 		showPhoto = MP.chatAvatar && !selfChat && mediaFilter == null && query == null && postId == null;
 		if (showPhoto && photo == null && !photoQueued) {
 			MP.queueImage(id, this);
-			photoHeight = MP.avatarSize;
+			photoHeight = MP.canvasAvatarSize;
 			photoQueued = true;
 		}
 //#ifndef NO_NOTIFY

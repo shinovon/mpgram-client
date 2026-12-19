@@ -204,7 +204,7 @@ public class UIDialog extends UIItem implements LangConstants {
 		}
 
 		if (enableImage) {
-			MP.avatarSize = imageWidth = compact ? fontHeight : (fontHeight * 2);
+			MP.avatarSize = MP.canvasAvatarSize = imageWidth = compact ? fontHeight : (fontHeight * 2);
 		}
 		return contentHeight = (fontHeight + 8) * (compact ? 1 : 2);
 	}
