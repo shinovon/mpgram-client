@@ -5277,6 +5277,16 @@ public class MP extends MIDlet
 	static void queueAvatar(String id, Object target) {
 //#ifndef NO_AVATARS
 		if (target == null || id == null || !loadAvatars) return;
+		if (userDefaultImg == null || chatDefaultImg == null) {
+			try {
+				userDefaultImg = resize(Image.createImage("/us.png"), avatarSize, avatarSize);
+				chatDefaultImg = resize(Image.createImage("/gr.png"), avatarSize, avatarSize);
+				if (roundAvatars) {
+					userDefaultImg = roundImage(userDefaultImg);
+					chatDefaultImg = roundImage(chatDefaultImg);
+				}
+			} catch (Throwable ignored) {}
+		}
 
 		JSONObject peer = getPeer(id, false);
 		if (peer != null) {
