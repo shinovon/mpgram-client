@@ -95,10 +95,4 @@ public interface Constants {
 	boolean LITE = false;
 //#endif
 
-//#ifndef NO_CHAT_CANVAS
-//#ifdef NO_AVATARS
-//#error avatars support is required for canvas ui
-//#endif
-//#endif
-
 }

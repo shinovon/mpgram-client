@@ -2543,6 +2543,10 @@ public class MP extends MIDlet
 					if (fails != 0) --fails;
 				} catch (Exception e) {
 					if (e.toString().indexOf("Interrupted") != -1 || e == cancelException) {
+						if (e.toString().indexOf("timed out") != -1) {
+							check = true;
+							continue;
+						}
 						form.setUpdating(false);
 						break;
 					}
@@ -2662,7 +2666,8 @@ public class MP extends MIDlet
 					handleNotifications(updates, sb);
 				} catch (Exception e) {
 					e.printStackTrace();
-					if (e.toString().indexOf("Interrupted") != -1 || e == cancelException) {
+					if ((e.toString().indexOf("timed out") == -1 && e.toString().indexOf("Interrupted") != -1)
+							|| e == cancelException) {
 						break;
 					}
 					check = true;
@@ -2833,7 +2838,7 @@ public class MP extends MIDlet
 			if (loadThumbs && playerCover != null && media.getBoolean("thumb", false)) {
 				String q = "min";
 				int size;
-				if (fullPlayerCover && (size = Math.min(playerForm.getWidth(), playerForm.getHeight()) - 20) > 20) {
+				if (fullPlayerCover && (size = Math.min(playerForm.getWidth(), playerForm.getHeight()) - 32) > 20) {
 					q = "prev&s=".concat(Integer.toString(size));
 				}
 				MP.queueImage(new String[] { msg.getString("peer_id"), msg.getString("id"), null, "thumbr".concat(q) }, playerCover);
@@ -6997,6 +7002,10 @@ public class MP extends MIDlet
 					hc.close();
 				} catch (Exception ignored) {}
 				try {
+					if (b && (System.getProperty("symbianhttppatch") != null
+							|| System.getProperty("symbianhttpspatch") != null)) {
+						t = t.concat(";nokia_timeout=30".concat(Integer.toString(updatesTimeout).concat("000")));
+					}
 					threadConnections.put(thread, hc = openHttpConnection(t));
 					hc.setRequestMethod("GET");
 					c = hc.getResponseCode();
