@@ -7002,10 +7002,6 @@ public class MP extends MIDlet
 					hc.close();
 				} catch (Exception ignored) {}
 				try {
-					if (b && (System.getProperty("symbianhttppatch") != null
-							|| System.getProperty("symbianhttpspatch") != null)) {
-						t = t.concat(";nokia_timeout=30".concat(Integer.toString(updatesTimeout).concat("000")));
-					}
 					threadConnections.put(thread, hc = openHttpConnection(t));
 					hc.setRequestMethod("GET");
 					c = hc.getResponseCode();
@@ -7372,6 +7368,10 @@ public class MP extends MIDlet
 		boolean u = url.indexOf("method=updates") != -1
 				|| url.indexOf("method=notifications") != -1
 				|| url.indexOf(OTA_URL) != -1;
+		if (u && (System.getProperty("symbianhttppatch") != null
+				|| System.getProperty("symbianhttpspatch") != null)) {
+			url = url.concat(";nokia_timeout=".concat(Integer.toString(updatesTimeout).concat("000")));
+		}
 		HttpConnection hc = (HttpConnection) Connector.open(url, Connector.READ_WRITE, u);
 		hc.setRequestProperty("User-Agent", "mpgram4/".concat(version).concat(" (https://github.com/shinovon/mpgram-client)"));
 //#ifndef NO_ZIP
