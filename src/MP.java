@@ -2542,8 +2542,9 @@ public class MP extends MIDlet
 					}
 					if (fails != 0) --fails;
 				} catch (Exception e) {
-					if (e.toString().indexOf("Interrupted") != -1 || e == cancelException) {
-						if (e.toString().indexOf("timed out") != -1) {
+					String s = e.toString();
+					if (s.indexOf("Interrupted") != -1 || e == cancelException) {
+						if (s.indexOf("timed out") != -1 || s.indexOf("K00df") != -1) {
 							check = true;
 							continue;
 						}
@@ -2666,7 +2667,8 @@ public class MP extends MIDlet
 					handleNotifications(updates, sb);
 				} catch (Exception e) {
 					e.printStackTrace();
-					if ((e.toString().indexOf("timed out") == -1 && e.toString().indexOf("Interrupted") != -1)
+					String s = e.toString();
+					if ((s.indexOf("timed out") == -1 && s.indexOf("K00df") == -1 && s.indexOf("Interrupted") != -1)
 							|| e == cancelException) {
 						break;
 					}
@@ -6326,7 +6328,12 @@ public class MP extends MIDlet
 		}
 		String res = null;
 		String s = String.valueOf(e.toString());
-		if (s.indexOf("CertificateException") != -1 || s.indexOf("TLSIOException") != -1 || s.indexOf("TLSAlertException") != -1) {
+		if (s.indexOf("CertificateException") != -1 || s.indexOf("TLSIOException") != -1
+				|| s.indexOf("TLSAlertException") != -1
+				|| s.indexOf("K0") != -1 && (s.indexOf("K01dc") != -1 || s.indexOf("K01dd") != -1
+				|| s.indexOf("K01d5") != -1 || s.indexOf("K01e5") != -1 || s.indexOf("K01e6") != -1
+				|| s.indexOf("K01ef") != -1 || s.indexOf("K01f0") != -1
+				|| s.indexOf("K0328") != -1 || s.indexOf("K0329") != -1)) {
 			if (symbian || symbianJrt) {
 				res = "SSL/TLS connection failed. Make sure TLS patch is installed, correct date is set, and certificates are up to date.";
 			} else {
@@ -6373,6 +6380,14 @@ public class MP extends MIDlet
 							|| msg.indexOf("Tunnel failed") != -1 || msg.indexOf("radio") != -1) {
 						// TODO suggest to change network mode
 						res = "Wrong network mode or no connection available. Check network access in behavior settings.";
+					}
+				} else if (System.getProperty("com.ibm.oti.configuration") != null) {
+					if (msg.indexOf("K00df") != -1) {
+						res = "Connection timed out. Try again.";
+					} else if (msg.indexOf("K01cd") != -1 || msg.indexOf("K01ce") != -1) {
+						res = "Failed to resolve DNS name, check network connection or reboot the phone.";
+					} else if (msg.indexOf("K01cf") != -1) {
+						res = "Connection failed. Check network connection and try again.";
 					}
 				} else if (msg.indexOf("No Response Entries Available") != -1) {
 					res = "Open connections limit is reached. Reboot the phone.";
