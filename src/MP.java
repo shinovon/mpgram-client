@@ -272,6 +272,8 @@ public class MP extends MIDlet
 //#endif
 	static boolean symbian3;
 	static boolean symbianext;
+	static boolean useNokiaTimeout;
+	static boolean j9;
 
 	// endregion Settings
 
@@ -695,6 +697,9 @@ public class MP extends MIDlet
 		if (v != null && !"false".equals(v)) {
 			instanceUrl = DEFAULT_HTTPS_INSTANCE_URL;
 		}
+		useNokiaTimeout = System.getProperty("symbianhttppatch") != null
+				|| System.getProperty("symbianhttpspatch") != null;
+		j9 = System.getProperty("com.ibm.oti.configuration") != null;
 
 		boolean s40 = false;
 		// s40 check
@@ -7382,17 +7387,19 @@ public class MP extends MIDlet
 			url = url.concat(";deviceside=true;interface=wifi");
 		}
 //#endif
-		boolean u = url.indexOf("method=updates") != -1
-				|| url.indexOf("method=notifications") != -1
-				|| url.indexOf(OTA_URL) != -1;
-		if (u && (System.getProperty("symbianhttppatch") != null
-				|| System.getProperty("symbianhttpspatch") != null)) {
-			url = url.concat(";nokia_timeout=".concat(Integer.toString(updatesTimeout).concat("000")));
+		boolean longpoll = url.indexOf("method=updates") != -1
+				|| url.indexOf("method=notifications") != -1;
+		boolean unneccessary = url.indexOf(OTA_URL) != -1
+				|| url.indexOf("method=stop") != -1;
+		if ((longpoll || unneccessary) && useNokiaTimeout) {
+			url = url.concat(";nokia_timeout="
+					.concat(unneccessary ? "2" : Integer.toString(updatesTimeout).concat("000")));
 		}
-		HttpConnection hc = (HttpConnection) Connector.open(url, Connector.READ_WRITE, u);
+		HttpConnection hc = (HttpConnection) Connector.open(url, Connector.READ_WRITE,
+				(longpoll && (!j9 || symbianJrt)) || unneccessary);
 		hc.setRequestProperty("User-Agent", "mpgram4/".concat(version).concat(" (https://github.com/shinovon/mpgram-client)"));
 //#ifndef NO_ZIP
-		if (!u && compress) {
+		if (!(longpoll || unneccessary) && compress) {
 			hc.setRequestProperty("Accept-Encoding", "gzip, deflate");
 		}
 //#endif
