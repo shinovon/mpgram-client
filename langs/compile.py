@@ -112,7 +112,7 @@ if not err:
                     continue
 
                 key = t.split(":")[0].split("\"")[1]
-                if not key in j.keys(): # new entry
+                if key not in j.keys(): # new entry
                     print("Filled", key)
                     if key == "_" or (key.endswith("2") and not slavic):
                         lines.append(s)
@@ -125,7 +125,7 @@ if not err:
                 for p in old_lines:
                     if "\"" + key + "\": " in p:
                         comment = p[p.rfind("\""):]
-                        if key != "_" and comment.endswith("\"\n") and not "//" in comment:
+                        if key != "_" and comment.endswith("\"\n") and "//" not in comment:
                             comment = comment[:-1] + ",\n"
                         break
 
