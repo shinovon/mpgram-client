@@ -8641,7 +8641,7 @@ public class MP extends MIDlet
 	// parse all nested elements at once
 	static final boolean PARSE_FULLY = false;
 	// default initial parsing depth limit
-	static final int INITIAL_PARSE_DEPTH = 1;
+	static final int INITIAL_PARSE_DEPTH = 2;
 	// default parsing depth limit of parsing in getters
 	static final int GETTER_PARSE_DEPTH = 0;
 
