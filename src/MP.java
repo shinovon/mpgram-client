@@ -6378,7 +6378,7 @@ public class MP extends MIDlet
 					}
 				} else if (blackberry) {
 					if (msg.indexOf("Wi-Fi") != -1 || msg.indexOf("APN") != -1
-							|| msg.indexOf("Tunnel failed") != -1 || msg.indexOf("radio") != -1) {
+							|| msg.indexOf("Tunnel failed") != -1 || msg.toLowerCase().indexOf("radio") != -1) {
 						// TODO suggest to change network mode
 						res = "Wrong network mode or no connection available. Check network access in behavior settings.";
 					}
@@ -6448,7 +6448,7 @@ public class MP extends MIDlet
 		Alert a = new Alert(symbian && !symbianJrt ? L[Lmpgram] : "");
 		a.setType(AlertType.ERROR);
 		a.setString(sb.toString());
-		a.setTimeout(4000);
+		a.setTimeout(5000);
 		return a;
 	}
 
