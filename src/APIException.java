@@ -41,7 +41,7 @@ public class APIException extends RuntimeException {
 	
 	public String toString() {
 		if (cause != null) {
-			return cause.toString() + " on " + url;
+			return cause + " on " + url;
 		}
 		return "APIException: " + code + " " + response + " on " + url;
 	}

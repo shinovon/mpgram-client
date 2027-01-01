@@ -6276,7 +6276,8 @@ public class MP extends MIDlet
 		String msgId = downloadMessage[1];
 		String fileName = downloadMessage[2];
 		if (fileRewrite && fileName != null) {
-			browseUser("file/" + url(fileName) + "?c=" + peerId + "&m=" + msgId );
+			StringBuffer sb = new StringBuffer("file/");
+			browseUser(appendUrl(sb,fileName).append("?c=").append(peerId).append("&m=").append(msgId).toString());
 		} else {
 			browseUser(FILE_URL + "?c=" + peerId + "&m=" + msgId);
 		}
@@ -6665,7 +6666,8 @@ public class MP extends MIDlet
 				}
 			} else if (symbian3) {
 				try {
-					midlet.browse("localapp://jam/launch?midlet-name=GH2ME;midlet-vendor=nnproject;url=" + url(url) + ";launchfrom=mpgram");
+					StringBuffer sb = new StringBuffer("localapp://jam/launch?midlet-name=GH2ME;midlet-vendor=nnproject;url=");
+					midlet.browse(appendUrl(sb, url).append(";launchfrom=mpgram").toString());
 				} catch (Exception ignored) {}
 			}
 		}
@@ -8642,7 +8644,7 @@ public class MP extends MIDlet
 		if (text == null || text.length() <= 1)
 			throw new RuntimeException("JSON: Empty text");
 		if (text.charAt(0) != '{')
-			throw new RuntimeException("JSON: Not JSON object: " + text);
+			throw new RuntimeException("JSON: Not JSON object: ".concat(text));
 		return (JSONObject) parseJSON(text);
 	}
 
