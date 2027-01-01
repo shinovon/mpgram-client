@@ -90,13 +90,13 @@ for n in listdir():
     name = j["name"]
     
     for key in enum_colors.keys():
-        if not key in j:
+        if key not in j:
             print("Missing key:", key);
             continue
         theme[enum_colors[key]] = int(j[key], 16);
     
     for key in enum_style.keys():
-        if not key in j:
+        if key not in j:
             print("Missing key:", key);
             continue
         style[enum_style[key]] = 1 if j[key] else 0;
