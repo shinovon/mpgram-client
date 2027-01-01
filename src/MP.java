@@ -573,7 +573,7 @@ public class MP extends MIDlet
 				writeConfig();
 			} catch (Throwable ignored) {}
 		}
-		if (user != null) {
+		if (user != null && selfId != null) {
 			try {
 				api("stop");
 			} catch (Throwable ignored) {}
