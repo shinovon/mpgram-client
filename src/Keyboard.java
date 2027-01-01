@@ -2031,9 +2031,9 @@ public final class Keyboard implements KeyboardConstants, Runnable {
 		String s = MP.readUtf(is, 0);
 		is.close();
 		if (s.charAt(0) == '{')
-			return MP.parseObject(s);
+			return MP.parseObject(s, Integer.MAX_VALUE);
 		else if (s.charAt(0) == '[')
-			return MP.parseArray(s);
+			return MP.parseArray(s, Integer.MAX_VALUE);
 		return null;
 	}
 

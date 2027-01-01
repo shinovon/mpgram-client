@@ -816,7 +816,7 @@ public class MP extends MIDlet
 			RecordStore r = RecordStore.openRecordStore(SETTINGS_RECORD_NAME, false);
 			JSONObject j;
 			try {
-				j = parseObject(new String(r.getRecord(1), encoding));
+				j = parseObject(new String(r.getRecord(1), encoding), 2);
 			} finally {
 				r.closeRecordStore();
 			}
@@ -927,7 +927,7 @@ public class MP extends MIDlet
 			RecordStore r = RecordStore.openRecordStore(AUTH_RECORD_NAME, false);
 			JSONObject j;
 			try {
-				j = parseObject(new String(r.getRecord(1), encoding));
+				j = parseObject(new String(r.getRecord(1), encoding), 2);
 			} finally {
 				r.closeRecordStore();
 			}
@@ -1566,7 +1566,7 @@ public class MP extends MIDlet
 				JSONObject j = parseObject(new String(get(OTA_URL + "?v=" + version + "&l=" + lang
 						+ (LITE ? "&m=1" : "")
 						+ (midlet.getAppProperty("mpgram-blackberry-build") != null ? "&bb=1" : "")
-						+ (midlet.getAppProperty("mpgram-samsung-build") != null ? "&sams=1" : "")), encoding));
+						+ (midlet.getAppProperty("mpgram-samsung-build") != null ? "&sams=1" : "")), encoding), 2);
 				if (j.getBoolean("update_available", false) && checkUpdates) {
 					updateUrl = j.getString("download_url");
 					Alert a = new Alert("", "", null, AlertType.INFO);
@@ -7249,7 +7249,7 @@ public class MP extends MIDlet
 			if (jsonStream && (!url.startsWith("updates") || !series40)) {
 				res = getJSONStream(in).nextValue();
 			} else {
-				res = parseJSON(readUtf(in, (int) hc.getLength()));
+				res = parseJSON(readUtf(in, (int) hc.getLength()), INITIAL_PARSE_DEPTH);
 			}
 		} catch (IOException e) {
 			throw new APIException(url, e);
@@ -8631,8 +8631,12 @@ public class MP extends MIDlet
 
 	// cc.nnproject.json.JSON
 
-	// parse all nested elements once
-	static final boolean parse_members = false;
+	// parse all nested elements at once
+	static final boolean PARSE_FULLY = false;
+	// default initial parsing depth limit
+	static final int INITIAL_PARSE_DEPTH = 1;
+	// default parsing depth limit of parsing in getters
+	static final int GETTER_PARSE_DEPTH = 0;
 
 	// used for storing nulls, get methods must return real null
 	public static final Object json_null = new Object();
@@ -8640,20 +8644,20 @@ public class MP extends MIDlet
 	public static final Boolean TRUE = new Boolean(true);
 	public static final Boolean FALSE = new Boolean(false);
 
-	public static JSONObject parseObject(String text) {
+	public static JSONObject parseObject(String text, int maxDepth) {
 		if (text == null || text.length() <= 1)
 			throw new RuntimeException("JSON: Empty text");
 		if (text.charAt(0) != '{')
 			throw new RuntimeException("JSON: Not JSON object: ".concat(text));
-		return (JSONObject) parseJSON(text);
+		return (JSONObject) parseJSON(text, 0, text.length(), maxDepth);
 	}
 
-	public static JSONArray parseArray(String text) {
+	public static JSONArray parseArray(String text, int maxDepth) {
 		if (text == null || text.length() <= 1)
 			throw new RuntimeException("JSON: Empty text");
 		if (text.charAt(0) != '[')
 			throw new RuntimeException("JSON: Not JSON array");
-		return (JSONArray) parseJSON(text);
+		return (JSONArray) parseJSON(text, 0, text.length(), maxDepth);
 	}
 
 	static Object getJSON(Object obj) {
@@ -8666,7 +8670,7 @@ public class MP extends MIDlet
 		return obj == null ? json_null : obj;
 	}
 
-	static Object parseJSON(String str, int start, int end) {
+	static Object parseJSON(String str, int start, int end, int depth) {
 		char first = str.charAt(start);
 		while (first <= ' ') {
 			first = str.charAt(++start);
@@ -8803,8 +8807,8 @@ public class MP extends MIDlet
 				} else {
 					char c = str.charAt(i);
 					Object value;
-					if (parse_members || (c != '{' && c != '[')) {
-						value = parseJSON(str, i, splIndex);
+					if (PARSE_FULLY || depth > 0 || (c != '{' && c != '[')) {
+						value = parseJSON(str, i, splIndex, depth - 1);
 					} else {
 						// leave value as JSONString to parse it later
 						value = new String[] {(String) str.substring(i, splIndex)};
@@ -8852,8 +8856,8 @@ public class MP extends MIDlet
 	}
 	
 	// compatibility
-	public static Object parseJSON(String str) {
-		return parseJSON(str, 0, str.length());
+	public static Object parseJSON(String str, int maxDepth) {
+		return parseJSON(str, 0, str.length(), maxDepth);
 	}
 
 	// transforms string for exporting

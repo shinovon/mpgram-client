@@ -49,7 +49,7 @@ public class JSONObject {
 			if (has(name)) {
 				Object o = table.get(name);
 				if (o instanceof String[])
-					table.put(name, o = MP.parseJSON(((String[]) o)[0]));
+					table.put(name, o = MP.parseJSON(((String[]) o)[0], MP.GETTER_PARSE_DEPTH));
 				if (o == MP.json_null)
 					return null;
 				return o;
@@ -351,7 +351,7 @@ public class JSONObject {
 			String k = (String) keys.nextElement();
 			Object v = table.get(k);
 			if (v instanceof String[])
-				table.put(k, v = MP.parseJSON(((String[]) v)[0]));
+				table.put(k, v = MP.parseJSON(((String[]) v)[0], Integer.MAX_VALUE));
 			if (v instanceof JSONObject) {
 				v = ((JSONObject) v).toTable();
 			} else if (v instanceof JSONArray) {
@@ -380,7 +380,7 @@ public class JSONObject {
 			s.append("\"").append(k).append("\": ");
 			Object v = get(k);
 			if (v instanceof String[])
-				table.put(k, v = MP.parseJSON(((String[]) v)[0]));
+				table.put(k, v = MP.parseJSON(((String[]) v)[0], Integer.MAX_VALUE));
 			if (v instanceof JSONObject) {
 				s.append(((JSONObject) v).format(l + 1));
 			} else if (v instanceof JSONArray) {

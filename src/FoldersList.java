@@ -42,7 +42,7 @@ public class FoldersList extends MPList implements Constants {
 					byte[] b = j.build().getBytes(MP.encoding);
 					r.addRecord(b, 0, b.length);
 				} else {
-					j = MP.parseObject(new String(r.getRecord(r.getNextRecordID() - 1), MP.encoding));
+					j = MP.parseObject(new String(r.getRecord(r.getNextRecordID() - 1), MP.encoding), 10);
 					addCommand(MP.refreshCmd);
 				}
 			} finally {

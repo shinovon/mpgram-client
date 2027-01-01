@@ -51,7 +51,7 @@ public class JSONArray {
 		try {
 			Object o = elements[index];
 			if (o instanceof String[])
-				o = elements[index] = MP.parseJSON(((String[]) o)[0]);
+				o = elements[index] = MP.parseJSON(((String[]) o)[0], MP.GETTER_PARSE_DEPTH);
 			if (o == MP.json_null)
 				return null;
 			return o;
@@ -392,7 +392,7 @@ public class JSONArray {
 		while (i < size) {
 			Object v = elements[i];
 			if (v instanceof String[])
-				v = elements[i] = MP.parseJSON(((String[]) v)[0]);
+				v = elements[i] = MP.parseJSON(((String[]) v)[0], Integer.MAX_VALUE);
 			if (v instanceof JSONObject) {
 				s.append(((JSONObject) v).format(l + 1));
 			} else if (v instanceof JSONArray) {
@@ -464,7 +464,7 @@ public class JSONArray {
 			public Object nextElement() {
 				Object o = elements[i];
 				if (o instanceof String[])
-					o = elements[i] = MP.parseJSON(((String[]) o)[0]);
+					o = elements[i] = MP.parseJSON(((String[]) o)[0], MP.GETTER_PARSE_DEPTH);
 				i++;
 				return o == MP.json_null ? null : o;
 			}
@@ -489,7 +489,7 @@ public class JSONArray {
 		for (int i = 0; i < size; i++) {
 			Object o = elements[i];
 			if (o instanceof String[])
-				o = elements[i] = MP.parseJSON(((String[]) o)[0]);
+				o = elements[i] = MP.parseJSON(((String[]) o)[0], Integer.MAX_VALUE);
 			if (o instanceof JSONObject) {
 				o = ((JSONObject) o).toTable();
 			} else if (o instanceof JSONArray) {
@@ -520,7 +520,7 @@ public class JSONArray {
 	private int _indexOf(Object object, int start) {
 		for (int i = start; i < count; i++) {
 			if (elements[i] instanceof String[])
-				elements[i] = MP.parseJSON(((String[]) elements[i])[0]);
+				elements[i] = MP.parseJSON(((String[]) elements[i])[0], MP.GETTER_PARSE_DEPTH);
 			if (object.equals(elements[i])) return i;
 		}
 		return -1;
