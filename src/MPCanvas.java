@@ -912,9 +912,11 @@ abstract class MPCanvas extends Canvas implements LangConstants {
 			}
 		} catch (Exception ignored) {}
 		boolean repaint = false;
-		if (chat && !menuFocused && keyboard != null && keyboard.isVisible() && game >= 0 && (repeat ? keyboard.keyRepeated(key) : keyboard.keyPressed(key))) {
+		if (chat && !menuFocused && keyboard != null && keyboard.isVisible() && game >= 0
+				&& (repeat ? keyboard.keyRepeated(key) : keyboard.keyPressed(key))) {
 			// keyboard grabbed event
-		} else if (key == -7 || (MP.blackberry && (key == 'p' || key == 'P'))) {
+		} else if (key == -7 || (MP.blackberry && (key == 'p' || key == 'P'
+				|| key == 'з' || key == 'З' || key == 'х' || key == 'Х'))) {
 			if (repeat) return;
 			// back
 			if (menuFocused) {
@@ -925,7 +927,8 @@ abstract class MPCanvas extends Canvas implements LangConstants {
 				keyGuide = false;
 			}
 			repaint = true;
-		} else if (key == -6 || (MP.blackberry && (key == 'q' || key == 'Q'))) {
+		} else if (key == -6 || (MP.blackberry && (key == 'q' || key == 'Q'
+				|| key == 'й' || key == 'Й' || key == 'ц' || key == 'Ц'))) {
 			if (repeat || loading) return;
 			// menu
 			if (menuFocused) {

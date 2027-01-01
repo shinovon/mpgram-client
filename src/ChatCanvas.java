@@ -1297,6 +1297,7 @@ public class ChatCanvas extends MPCanvas implements MPChat, Runnable {
 		}
 		if (game == -11) {
 			back();
+			queueRepaint();
 			return true;
 		}
 		return false;

@@ -1295,6 +1295,11 @@ public final class Keyboard implements KeyboardConstants, Runnable {
 				case -7:
 				case -8:
 				case '\b':
+					if (canvas != null) {
+						try {
+							if (canvas.getGameAction(key) == Canvas.FIRE) return false;
+						} catch (Throwable ignored) {}
+					}
 					_flushKeyBuffer();
 					if (text.length() == 0) {
 						return key != -7;
@@ -1334,6 +1339,11 @@ public final class Keyboard implements KeyboardConstants, Runnable {
 				return false;
 			case '\b':
 			case -8:
+				if (canvas != null) {
+					try {
+						if (canvas.getGameAction(key) == Canvas.FIRE) return false;
+					} catch (Throwable ignored) {}
+				}
 				backspace(false);
 				return true;
 			case 127: // delete key
